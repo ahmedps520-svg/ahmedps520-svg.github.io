@@ -168,7 +168,7 @@
         <div class="qmeta"><span>Question ${i + 1} of ${qs.length}</span><span>${q[4] === 'pack' ? packTag : ''}<span class="code ${l.subject.color}">${l.code}</span></span></div>
         <div class="prog"><span style="width:${pct(i, qs.length)}%"></span></div>
         <p class="q">${esc(text)}</p>
-        <div class="opts">${ord.map((k, n) => `<button class="opt" data-k="${k}"><span class="key">${'ABCD'[n] || n + 1}</span><span>${esc(opts[k])}</span></button>`).join('')}</div>
+        <div class="opts">${ord.map((k, n) => `<button class="opt" data-k="${k}"><span class="ok">${'ABCD'[n] || n + 1}</span><span>${esc(opts[k])}</span></button>`).join('')}</div>
         <div class="why" hidden></div>
         <button class="btn next" hidden>${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`;
       el.querySelectorAll('.opt').forEach(b => b.onclick = () => {

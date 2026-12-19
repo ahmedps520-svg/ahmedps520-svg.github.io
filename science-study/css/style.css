@@ -184,13 +184,13 @@ a:hover .go { transform: translateX(3px); color: var(--ink); }
 .q { font: 500 1.25rem/1.4 var(--serif); margin: 8px 0 16px; font-variation-settings: "opsz" 36; }
 .opts { display: flex; flex-direction: column; gap: 8px; }
 .opt { display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; border-radius: 2px; }
-.opt .key { flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); font: 500 .78rem var(--mono); color: var(--muted); }
+.opt .ok { flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); font: 500 .78rem var(--mono); color: var(--muted); }
 .opt:hover:not(:disabled) { border-color: var(--ink); }
 .opt:disabled { cursor: default; }
 .opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
-.opt.right .key { background: var(--good); border-color: var(--good); color: var(--card); }
+.opt.right .ok { background: var(--good); border-color: var(--good); color: var(--card); }
 .opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 9%, var(--card)); }
-.opt.wrong .key { background: var(--bad); border-color: var(--bad); color: var(--card); }
+.opt.wrong .ok { background: var(--bad); border-color: var(--bad); color: var(--card); }
 .why { margin: 16px 0; padding: 12px 14px; border-left: 3px solid var(--acc); background: var(--card); font-size: .95rem; }
 .next { width: 100%; }
 .result { text-align: center; padding: 30px 0 10px; }
