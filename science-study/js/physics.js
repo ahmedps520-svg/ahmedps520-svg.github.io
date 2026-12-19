@@ -105,6 +105,7 @@ window.SUBJECTS.push({
 <ul>
 <li><b>A</b>: from one peak to the next = <b>one wavelength</b>.</li>
 <li><b>B</b>: from the middle line to a peak = <b>amplitude</b>.</li>
+<li><b>C</b>: from one place where the wave crosses the middle line to the next = <b>half a wavelength</b>.</li>
 <li><b>D</b>: peak to trough = <b>2 × amplitude</b>. Don't pick this for amplitude!</li>
 </ul>
 
