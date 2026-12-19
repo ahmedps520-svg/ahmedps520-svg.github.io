@@ -6,7 +6,7 @@
   S.forEach(s => s.lessons.forEach(l => { l.subject = s; ALL.push(l); }));
   const byId = Object.fromEntries(ALL.map(l => [l.id, l]));
   const subj = id => S.find(s => s.id === id);
-  const MARK = { biology: ['Bi', 'Units 9–10'], chemistry: ['Ch', 'Unit 10'], physics: ['Ph', 'Unit 13'] };
+  const MARK = { biology: ['Bi', '9·10'], chemistry: ['Ch', '10'], physics: ['Ph', '13'] };
 
   /* ---------- storage (same key and shape as before, so saved progress stays) ---------- */
   const KEY = 'g8sci-v1';

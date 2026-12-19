@@ -229,10 +229,10 @@ a:hover .go { transform: translateX(3px); color: var(--ink); }
 .tipline b { font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--all); margin-right: 6px; }
 .got { margin: 10px 0 0; font-size: .95rem; }
 .got b { font-family: var(--mono); }
-.total { position: sticky; bottom: calc(66px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--ink); color: var(--paper); padding: 10px 10px 10px 16px; margin-top: 10px; }
+.total { position: sticky; bottom: calc(57px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--ink); color: var(--paper); padding: 6px 8px 6px 14px; margin-top: 10px; min-height: 46px; }
 .total p { margin: 0; font: 500 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.total p b { font: 600 1.5rem var(--serif); margin: 0 2px 0 6px; }
-.total .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); min-height: 40px; padding: 8px 14px; font-size: .88rem; }
+.total p b { font: 600 1.25rem var(--serif); margin: 0 2px 0 6px; }
+.total .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); min-height: 34px; padding: 4px 12px; font-size: .84rem; }
 
 /* command words */
 .cw details { border-bottom: 1px solid var(--line); padding: 13px 0; }

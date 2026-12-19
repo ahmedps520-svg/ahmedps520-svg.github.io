@@ -104,8 +104,8 @@
     ${atom(75, 220, 'Na', [2, 8], 'dot')}
     ${atom(270, 220, 'Cl', [2, 8, 8], 'cross', 1)}
     ${t(120, 190, '+', 'big', 'middle')}${t(320, 190, '−', 'big', 'middle')}
-    ${t(180, 174, '• = sodium electron   × = chlorine electron', 'lbl s', 'middle')}${t(75, 292, 'Na⁺ (2,8)', 'lbl b', 'middle')}${t(270, 292, 'Cl⁻ (2,8,8)', 'lbl b', 'middle')}
-  `, 'Sodium gives one electron to chlorine → Na⁺ and Cl⁻');
+    ${t(75, 292, 'Na⁺ (2,8)', 'lbl b', 'middle')}${t(270, 292, 'Cl⁻ (2,8,8)', 'lbl b', 'middle')}
+  `, 'Sodium gives one electron to chlorine → Na⁺ and Cl⁻. Dots are sodium electrons, crosses are chlorine electrons.');
 
   D.covalent = () => {
     // water: O outer shell overlapping two H shells; shared pairs sit in the overlaps
