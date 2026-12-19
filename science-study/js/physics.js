@@ -24,6 +24,8 @@ window.SUBJECTS.push({
 <li>Sound travels at about <b>340 m/s in air</b>. It travels <b>faster in liquids, and fastest in solids</b>, because the particles are closer together.</li>
 </ul>
 
+<h3>Why sound gets quieter as it travels</h3>
+<p>As sound travels, its <b>energy spreads out</b> and is <b>transferred to the surroundings</b>. The vibrations get smaller, so the <b>amplitude decreases</b> and the sound is quieter. (The frequency and pitch don't change.)</p>
 <h3>Seeing sound: the oscilloscope</h3>
 <ul>
 <li>A <b>microphone</b> turns sound into an electrical signal. An <b>oscilloscope</b> shows it as a wave trace on a screen.</li>
@@ -98,6 +100,20 @@ window.SUBJECTS.push({
 <h3>Wavelength</h3>
 <p><b>Wavelength</b> is the distance from one compression to the next (or one peak to the next). Sound travels at the same speed, so a <b>higher frequency means a shorter wavelength</b>.</p>
 
+<h3>Labelling a wave</h3>
+{{dg:waveLabels}}
+<ul>
+<li><b>A</b>: from one peak to the next = <b>one wavelength</b>.</li>
+<li><b>B</b>: from the middle line to a peak = <b>amplitude</b>.</li>
+<li><b>D</b>: peak to trough = <b>2 × amplitude</b>. Don't pick this for amplitude!</li>
+</ul>
+
+<h3>Comparing two waves on a graph</h3>
+<ul>
+<li><b>Amplitude</b>: read the peak height off the scale, e.g. 4 cm vs 1 cm → 4 times bigger.</li>
+<li><b>Frequency</b>: count how many squares one full wave takes. If wave A repeats every 4 squares and wave B every 8, A has <b>2 times</b> the frequency of B.</li>
+<li>A <b>tuning fork</b> makes a smooth, regular wave (a pure note). A <b>hammer</b> hitting metal makes a jagged, irregular wave (a noise). Same height = same loudness.</li>
+</ul>
 <h3>Hearing range</h3>
 <ul>
 <li>Humans can hear from about <b>20 Hz to 20 000 Hz</b> (20 kHz).</li>
@@ -106,6 +122,9 @@ window.SUBJECTS.push({
 <li>As people get older they <b>lose the ability to hear high frequencies</b>.</li>
 </ul>
 
+<h3>Reading animal hearing graphs</h3>
+{{dg:hearing}}
+<p>These graphs often use a scale where <b>each line is 10 times the one below</b> (1, 10, 100, 1000, 10 000…). Read the line, not the gap. Any animal whose bar goes <b>above 20 000 Hz</b> can hear <b>ultrasound</b>.</p>
 <h3>Changing pitch on instruments</h3>
 <table class="tbl">
 <tr><th>To get a HIGHER pitch</th><th>Because</th></tr>
@@ -266,6 +285,13 @@ window.SUBJECTS.push({
 <li>Called <b>destructive interference</b>.</li>
 </ul>
 
+<h3>Words the exam uses</h3>
+<ul>
+<li>In step waves <b>reinforce</b> each other (constructive interference).</li>
+<li>For waves to cancel, one must be shifted by <b>half a wavelength</b> (a peak lands on a trough). Shifted by a whole wavelength, they're back in step.</li>
+<li>When two waves of the same frequency combine, the <b>frequency stays the same</b>. Only the <b>amplitude</b> (loudness) changes.</li>
+<li>If the out-of-step waves are different sizes, they <b>partly</b> cancel: the amplitude and loudness <b>decrease</b> but don't reach zero.</li>
+</ul>
 <h3>Two loudspeakers</h3>
 <p>Two loudspeakers play the same note. If you walk across the room in front of them, you hear the sound get <b>louder and quieter</b>: loud where the waves arrive in step, quiet where they arrive out of step.</p>
 

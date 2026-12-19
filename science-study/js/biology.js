@@ -53,6 +53,12 @@ window.SUBJECTS.push({
 <tr><td>More humid air</td><td>Slower ↓</td><td>Air is already full of water vapour</td></tr>
 </table>
 
+<h3>Where the water goes in the leaf</h3>
+<ul>
+<li>Water reaches the <b>palisade mesophyll</b> cells (and other leaf cells), where it is used in <b>photosynthesis</b> and for growth.</li>
+<li>To make sugar (glucose) by photosynthesis a plant needs <b>water</b>, <b>carbon dioxide</b> and <b>light</b>, absorbed by <b>chlorophyll</b>.</li>
+<li>In the celery experiment, the <b>dye spreads through the veins</b> and colours the leaves. Only the <b>water</b> evaporates out of the stomata; the <b>dye stays behind</b>.</li>
+</ul>
 <h3>Minerals plants need</h3>
 <ul>
 <li><b>Nitrates</b>: to make proteins for growth. Lack of nitrates → <b>stunted growth</b>, yellow older leaves.</li>
@@ -137,6 +143,8 @@ window.SUBJECTS.push({
 <li>In a root, the xylem is in the <b>centre</b>.</li>
 </ul>
 
+<h3>In a leaf vein</h3>
+<p>The <b>xylem</b> is on the <b>upper</b> side of the vein (larger, empty-looking tubes) and the <b>phloem</b> is on the <b>lower</b> side (smaller cells). An aphid on the underside of a leaf pushes its mouthparts into the <b>phloem</b> because that's where the <b>sugar</b> is: the xylem only has water and minerals.</p>
 <h3>Plant pests</h3>
 <ul>
 <li>A <b>pest</b> is an organism that damages crops or plants.</li>
@@ -286,6 +294,13 @@ window.SUBJECTS.push({
 </ol>
 <p>What is left (water, <b>urea</b> and extra salts) is <b>urine</b>. It flows to the ureter.</p>
 
+<h3>A model of the kidney</h3>
+<p>Rice grains, lentils and sugar are stirred into water and poured through a <b>sieve</b>:</p>
+<ul>
+<li><b>Sieve</b> = the <b>kidney</b> (it filters).</li>
+<li><b>Lentils and rice grains</b> = <b>blood cells</b>: too big to pass through, so they stay in the blood.</li>
+<li><b>Sugar</b> (dissolved, tiny) = <b>waste product (urea)</b>: small enough to pass through, like urea leaving in urine.</li>
+</ul>
 <h3>What's in urine?</h3>
 <ul>
 <li>Mostly <b>water</b>, plus <b>urea</b> and <b>salts</b>.</li>

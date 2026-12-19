@@ -202,5 +202,124 @@
     ${t(10, 290, 'Noise-cancelling headphones make the opposite wave', 'lbl s')}
   `, 'Constructive (top) and destructive (bottom) interference');
 
+
+  /* ---------- covalent dot-and-cross drawer (outer shells only) ---------- */
+  function cov(opt) {
+    const [cx, cy] = opt.c, R = opt.R || 40;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" class="shell"/>` + t(cx, cy + 7, opt.sym, 'big', 'middle');
+    const mk = (x, y, kind) => kind === 'dot' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" class="e"/>` : `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" class="x" text-anchor="middle">×</text>`;
+    opt.partners.forEach(p => {
+      const a = p.deg * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), r = p.r, d = R + r - 24;
+      const P = [cx + d * ux, cy + d * uy];
+      s += `<circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="${r}" class="shell"/>`;
+      s += t((P[0] + 8 * ux).toFixed(1), (P[1] + 8 * uy + 7).toFixed(1), p.sym, 'big', 'middle');
+      const m = (R + d - r) / 2, mx = cx + m * ux, my = cy + m * uy, px = -uy, py = ux, n = 2 * p.pairs;
+      for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * 9; s += mk(mx + o * px, my + o * py, k % 2 ? 'cross' : 'dot'); }
+      (p.lone || []).forEach(off => { const b = (p.deg + off) * Math.PI / 180; s += mk(P[0] + r * Math.cos(b), P[1] + r * Math.sin(b), 'cross'); });
+    });
+    (opt.lone || []).forEach(deg => { const b = deg * Math.PI / 180; s += mk(cx + R * Math.cos(b), cy + R * Math.sin(b), 'dot'); });
+    return s;
+  }
+  const key = (y, a, b) => t(180, y, `• = ${a} electron   × = ${b} electron`, 'lbl s', 'middle');
+  const charge = (x, y, c) => t(x, y, c, 'big', 'middle');
+
+  D.co2 = () => W('0 0 360 210', cov({ c: [180, 100], R: 38, sym: 'C', partners: [
+      { sym: 'O', r: 38, deg: 180, pairs: 2, lone: [-100, -80, 80, 100] },
+      { sym: 'O', r: 38, deg: 0, pairs: 2, lone: [-100, -80, 80, 100] }] })
+    + key(195, 'carbon', 'oxygen'), 'Carbon dioxide, CO₂: two double bonds (2 shared pairs each side)');
+
+  D.ch4 = () => W('0 0 360 260', cov({ c: [180, 125], R: 38, sym: 'C', partners: [0, 90, 180, 270].map(deg => ({ sym: 'H', r: 26, deg, pairs: 1 })) })
+    + key(252, 'carbon', 'hydrogen'), 'Methane, CH₄: four single bonds');
+
+  D.lif = () => W('0 0 360 170', `
+    ${atom(95, 75, 'Li', [2], 'dot')}${charge(130, 40, '+')}
+    ${atom(250, 75, 'F', [2, 8], 'cross', 1)}${charge(300, 32, '−')}
+    ${t(95, 140, 'Li⁺ (2)', 'lbl b', 'middle')}${t(250, 140, 'F⁻ (2,8)', 'lbl b', 'middle')}
+    ${key(162, 'lithium', 'fluorine')}
+  `, 'Lithium fluoride, LiF: Li gives 1 electron to F');
+
+  D.nacl = () => W('0 0 360 190', `
+    ${atom(85, 85, 'Na', [2, 8], 'dot')}${charge(130, 40, '+')}
+    ${atom(260, 85, 'Cl', [2, 8, 8], 'cross', 1)}${charge(320, 28, '−')}
+    ${t(85, 160, 'Na⁺ (2,8)', 'lbl b', 'middle')}${t(260, 160, 'Cl⁻ (2,8,8)', 'lbl b', 'middle')}
+    ${key(182, 'sodium', 'chlorine')}
+  `, 'Sodium chloride, NaCl: Na gives 1 electron to Cl');
+
+  D.mgcl2 = () => W('0 0 360 190', `
+    ${atom(56, 85, 'Cl', [2, 8, 8], 'cross', 1)}${charge(100, 30, '−')}
+    ${atom(180, 85, 'Mg', [2, 8], 'dot')}${charge(220, 45, '2+')}
+    ${atom(304, 85, 'Cl', [2, 8, 8], 'cross', 1)}${charge(350, 30, '−')}
+    ${t(56, 160, 'Cl⁻ (2,8,8)', 'lbl b', 'middle')}${t(180, 160, 'Mg²⁺ (2,8)', 'lbl b', 'middle')}${t(304, 160, 'Cl⁻ (2,8,8)', 'lbl b', 'middle')}
+    ${key(182, 'magnesium', 'chlorine')}
+  `, 'Magnesium chloride, MgCl₂: Mg gives 1 electron to EACH Cl');
+
+  D.metallic = () => {
+    let s = '';
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) { const x = 45 + c * 54, y = 40 + r * 50; s += `<circle cx="${x}" cy="${y}" r="17" class="nuc"/>` + t(x, y + 5, '+', 'lbl b', 'middle'); }
+    const pts = [[72, 22], [126, 64], [180, 20], [234, 66], [288, 24], [70, 114], [150, 92], [210, 116], [266, 94], [320, 118], [20, 70], [340, 64], [100, 160], [200, 162], [300, 160]];
+    pts.forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="4" class="e"/>`);
+    s += t(180, 196, 'positive metal ions in a “sea” of free (delocalised) electrons', 'lbl s', 'middle');
+    return W('0 0 360 205', s, 'Metallic bonding');
+  };
+
+  /* ---------- figures for revision-pack questions ---------- */
+  function box(x, y, w, h, inner) { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="box"/>${inner}`; }
+  function grid(x0, y0, w, h, nx, ny) { let g = ''; for (let i = 0; i <= nx; i++) g += `<line x1="${x0 + i * w / nx}" y1="${y0}" x2="${x0 + i * w / nx}" y2="${y0 + h}" class="gridl"/>`; for (let j = 0; j <= ny; j++) g += `<line x1="${x0}" y1="${y0 + j * h / ny}" x2="${x0 + w}" y2="${y0 + j * h / ny}" class="gridl"/>`; return g; }
+  const F = {};
+  F.traceAB = () => W('0 0 360 150', `
+    ${grid(10, 20, 160, 110, 6, 4)}<path d="${wave(10, 75, 160, 45, 6)}" class="wave w2"/>${t(90, 14, 'trace A', 'lbl b', 'middle')}
+    ${grid(190, 20, 160, 110, 6, 4)}<path d="${wave(190, 75, 160, 45, 2)}" class="wave w2"/>${t(270, 14, 'trace B', 'lbl b', 'middle')}
+  `, 'Two oscilloscope traces, same settings');
+  F.displays = () => {
+    const rows = [[4, 14, 4, 26, 'Display 1'], [4, 22, 4, 10, 'Display 2'], [4, 18, 8, 18, 'Display 3'], [4, 18, 2, 18, 'Display 4']];
+    let s = '';
+    rows.forEach(([c1, a1, c2, a2, n], i) => { const y = 34 + i * 62; s += t(6, y - 22, n, 'lbl b') + `<path d="${wave(10, y, 140, a1, c1)}" class="wave w2"/>` + arrow(160, y, 196, y) + `<path d="${wave(205, y, 140, a2, c2)}" class="wave"/>`; });
+    return W('0 0 360 250', s, 'Each display shows a sound before → after a change');
+  };
+  F.waveLabels = () => W('0 0 360 170', `
+    ${axis(20, 95, 330)}<path d="${wave(20, 95, 320, 50, 2)}" class="wave w2"/>
+    <line x1="60" y1="20" x2="220" y2="20" class="dim2" marker-end="url(#ah)" marker-start="url(#ah)"/>${t(140, 14, 'A', 'lbl b', 'middle')}
+    <line x1="60" y1="95" x2="60" y2="50" class="dim2" marker-end="url(#ah)"/>${t(48, 78, 'B', 'lbl b', 'middle')}
+    <line x1="100" y1="110" x2="180" y2="110" class="dim2" marker-end="url(#ah)" marker-start="url(#ah)"/>${t(140, 126, 'C', 'lbl b', 'middle')}
+    <line x1="220" y1="45" x2="300" y2="145" class="dim2"/><line x1="232" y1="45" x2="232" y2="145" class="dim2" marker-end="url(#ah)" marker-start="url(#ah)"/>${t(244, 100, 'D', 'lbl b', 'middle')}
+  `, 'A, B, C and D mark distances on a sound wave');
+  F.interfere = (k, ans) => {
+    k = k || 'B';
+    const second = { B: [1, 0], C: [1, Math.PI], D: [1.4, Math.PI] }[k];
+    const res = k === 'B' ? `<path d="${wave(200, 70, 140, 30, 2)}" class="wave"/>` : k === 'C' ? (ans ? `<line x1="200" y1="70" x2="340" y2="70" class="wave"/>` : '') : `<path d="${wave(200, 70, 140, 6, 2, Math.PI)}" class="wave"/>`;
+    return W('0 0 360 140', `
+      ${t(10, 30, 'waveform A', 'lbl b')}<path d="${wave(10, 50, 150, 15, 2)}" class="wave w2"/>
+      ${t(10, 92, 'waveform ' + k, 'lbl b')}<path d="${wave(10, 112, 150, 15 * second[0], 2, second[1])}" class="wave w2"/>
+      ${t(178, 76, '=', 'big')}${axis(200, 70, 140)}${res ? res : `<text x="270" y="60" class="lbl s" text-anchor="middle">?</text>`}
+    `, `Waveform A + waveform ${k}`);
+  };
+  F.forkHammer = () => {
+    let jag = ''; for (let i = 0; i <= 120; i++) { const x = 20 + i * 2.7; const y = 130 - 28 * Math.sin(i * 0.9) * (0.55 + 0.45 * Math.sin(i * 0.37 + 1)); jag += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }
+    return W('0 0 360 175', `
+      ${t(10, 18, 'Tuning fork', 'lbl b')}${axis(20, 55, 330)}<path d="${wave(20, 55, 325, 28, 4)}" class="wave w2"/>
+      ${t(10, 98, 'Hammer', 'lbl b')}${axis(20, 130, 330)}<path d="${jag}" class="wave"/>
+    `, 'Sound from a tuning fork and from a hammer, same loudness');
+  };
+  F.graphAB = () => {
+    const x0 = 50, y0 = 20, w = 300, h = 160, sx = w / 9, sy = h / 8, cy = y0 + h / 2;
+    const path = (amp, period) => { let d = ''; for (let i = 0; i <= 180; i++) { const tt = 9 * i / 180; d += (i ? 'L' : 'M') + (x0 + tt * sx).toFixed(1) + ',' + (cy - amp * sy * Math.sin(2 * Math.PI * tt / period)).toFixed(1); } return d; };
+    let ticks = ''; [4, 2, 0, -2, -4].forEach(v => ticks += t(x0 - 8, cy - v * sy + 4, v, 'lbl s', 'end'));
+    return W('0 0 360 210', `${grid(x0, y0, w, h, 9, 8)}<line x1="${x0}" y1="${cy}" x2="${x0 + w}" y2="${cy}" class="axis2"/>${ticks}
+      <path d="${path(4, 8)}" class="wave w2"/><path d="${path(1, 4)}" class="wave"/>
+      ${t(x0 + 2 * sx, y0 - 5, 'waveform B', 'lbl b', 'middle')}${t(x0 + 5 * sx, cy - 1.3 * sy, 'A', 'lbl b', 'middle')}
+      ${t(10, 14, 'displacement (cm)', 'lbl s')}${t(x0 + w, y0 + h + 16, 'time →', 'lbl s', 'end')}`, 'Waveform A (orange) and waveform B (dark)');
+  };
+  F.hearing = () => {
+    const x0 = 70, y0 = 15, h = 180, dec = h / 6, Y = f => y0 + h - Math.log10(f) * dec;
+    let g = ''; [1, 10, 100, 1000, 10000, 100000, 1000000].forEach(f => { g += `<line x1="${x0}" y1="${Y(f)}" x2="350" y2="${Y(f)}" class="gridl"/>` + t(x0 - 6, Y(f) + 4, f.toLocaleString('en-US'), 'lbl s', 'end'); });
+    const bars = [['goldfish', 20, 3000], ['raccoon', 100, 40000], ['mouse', 1000, 90000], ['bat', 2000, 110000]];
+    bars.forEach(([n, lo, hi], i) => { const x = x0 + 25 + i * 68; g += `<rect x="${x}" y="${Y(hi)}" width="34" height="${Y(lo) - Y(hi)}" class="barfill"/>` + t(x + 17, y0 + h + 16, n, 'lbl s', 'middle'); });
+    g += `<line x1="${x0}" y1="${Y(20000)}" x2="350" y2="${Y(20000)}" class="dim"/>` + t(350, Y(20000) - 4, '20 000 Hz', 'lbl s', 'end');
+    return W('0 0 360 215', g + t(4, 12, 'Hz', 'lbl s'), 'Frequencies different animals can hear (each line is 10× the one below)');
+  };
+  F.urinaryLetters = () => D.urinary().replace(/>Kidney</, '>A<').replace(/>Ureter</, '>B<').replace(/>Bladder</, '>C<').replace(/>Urethra</, '>D<').replace(/Human urinary system: kidney → ureter → bladder → urethra/g, 'Human excretory system');
+  F.lif = D.lif; F.nacl = D.nacl; F.mgcl2 = D.mgcl2; F.water = D.covalent; F.co2 = D.co2; F.ch4 = D.ch4;
+  window.FIGS = F;
+
   window.DIAGRAMS = D;
 })();

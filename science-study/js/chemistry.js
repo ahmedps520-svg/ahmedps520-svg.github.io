@@ -43,6 +43,11 @@ O (2,6) gains 2 electrons → O<sup>2−</sup> (2,8)
 <tr><td>Ion charge</td><td>+1</td><td>+2</td><td>+3</td><td>−2</td><td>−1</td></tr>
 </table>
 
+<h3>Remember</h3>
+<ul>
+<li>Ions form by gaining or losing <b>electrons</b>, never protons. E.g. copper atom → Cu<sup>2+</sup>: it <b>loses 2 electrons</b>.</li>
+<li>A <b>negative</b> ion has <b>more electrons than protons</b>. A <b>positive</b> ion has <b>more protons than electrons</b>.</li>
+</ul>
 <h3>Writing formulae</h3>
 <p>The charges must <b>add up to zero</b>.</p>
 <ul>
@@ -52,6 +57,9 @@ O (2,6) gains 2 electrons → O<sup>2−</sup> (2,8)
 <li>2 Na<sup>+</sup> + O<sup>2−</sup> → <b>Na<sub>2</sub>O</b></li>
 </ul>
 
+<h3>Dot-and-cross diagrams to learn</h3>
+<p>Draw each ion in square brackets with its charge at the top right. Use dots for one atom's electrons and crosses for the other's, so you can see where the electron went.</p>
+{{dg:lif}}{{dg:nacl}}{{dg:mgcl2}}
 <h3>Structure: a giant ionic lattice</h3>
 <ul>
 <li>Millions of ions are arranged in a regular, repeating 3D pattern called a <b>giant ionic lattice</b>.</li>
@@ -152,6 +160,15 @@ O (2,6) gains 2 electrons → O<sup>2−</sup> (2,8)
 <li>Check: every atom ends with a full outer shell (H = 2, others = 8).</li>
 </ul>
 
+<h3>More dot-and-cross diagrams to learn</h3>
+{{dg:co2}}{{dg:ch4}}
+
+<h3>Molecules or single atoms?</h3>
+<ul>
+<li><b>Hydrogen (H<sub>2</sub>), chlorine (Cl<sub>2</sub>), oxygen (O<sub>2</sub>), nitrogen (N<sub>2</sub>)</b> are stable as <b>molecules</b>: their atoms share electrons to fill their outer shells.</li>
+<li><b>Noble gases</b> (helium, neon, argon) already have <b>full outer shells</b>, so they are stable as <b>single atoms</b> and don't bond.</li>
+<li>Example: nitrogen (atomic number 7) is <b>2,5</b>. It needs to gain <b>3</b> electrons, so in ammonia (NH<sub>3</sub>) it shares with 3 hydrogen atoms. Each hydrogen needs <b>1</b> more electron.</li>
+</ul>
 <h3>Ionic vs covalent at a glance</h3>
 <table class="tbl">
 <tr><th></th><th>Ionic</th><th>Covalent</th></tr>
@@ -298,6 +315,24 @@ O (2,6) gains 2 electrons → O<sup>2−</sup> (2,8)
 <tr><td>Examples</td><td>NaCl, MgO</td><td>H<sub>2</sub>O, CO<sub>2</sub>, O<sub>2</sub>, CH<sub>4</sub></td><td>Diamond, graphite, SiO<sub>2</sub></td><td>Copper, iron</td></tr>
 </table>
 
+<h3>Metallic bonding</h3>
+{{dg:metallic}}
+<ul>
+<li>A metal is made of <b>positive metal ions</b> in a “sea” of <b>free (delocalised) electrons</b>. The electrons came from the metal atoms' outer shells.</li>
+<li><b>Metallic bond</b>: the strong attraction between the positive ions and the moving electrons.</li>
+<li>Metals <b>conduct electricity</b> because the <b>electrons can move</b>.</li>
+<li>Metals are <b>malleable</b>: layers of ions can <b>slide</b> over each other and the electrons keep holding them together.</li>
+<li>Usually <b>high melting points</b>: strong metallic bonds.</li>
+</ul>
+
+<h3>Three types of strong bond</h3>
+<table class="tbl">
+<tr><th>Bond</th><th>Between</th><th>Description</th></tr>
+<tr><td><b>Ionic</b></td><td>Metal + non-metal</td><td>Electrostatic attraction between positive and negative ions</td></tr>
+<tr><td><b>Covalent</b></td><td>Non-metals</td><td>A shared pair of electrons joining two atoms</td></tr>
+<tr><td><b>Metallic</b></td><td>Metal atoms only</td><td>Positive metal ions held together by moving electrons</td></tr>
+</table>
+<p class="tip">Sorting trick: NaCl, MgO, BaI<sub>2</sub> → ionic. CH<sub>4</sub>, O<sub>2</sub>, NH<sub>3</sub> → covalent. Mg, Al, Cs → metallic.</p>
 <h3>How to identify a mystery substance</h3>
 <ol>
 <li><b>Low melting point</b> (often below 100 °C, or a gas/liquid at room temperature)? → <b>simple molecular</b>.</li>
@@ -306,6 +341,8 @@ O (2,6) gains 2 electrons → O<sup>2−</sup> (2,8)
 <li><b>Very high melting point, never conducts, insoluble</b>? → <b>giant covalent</b>.</li>
 </ol>
 
+<h3>Why is sodium chloride brittle?</h3>
+<p>If you hit it, layers of ions shift so that ions with the <b>same charge line up</b> next to each other. They <b>repel</b>, and the crystal shatters. (Metals don't do this: the sea of electrons keeps holding the ions together.)</p>
 <h3>Key explanations to learn</h3>
 <ul>
 <li><b>Structure decides properties.</b> The type of particles and the forces between them explain everything.</li>

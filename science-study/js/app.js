@@ -26,6 +26,8 @@
     document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.k === active));
   }
   const pct = (a, b) => b ? Math.round((100 * a) / b) : 0;
+  const fig = spec => { if (!spec) return ''; const [n, ...args] = spec.split(':'); const f = window.FIGS && window.FIGS[n]; return f ? f(...args) : ''; };
+  const withDiagrams = html => html.replace(/\{\{dg:(\w+)\}\}/g, (m, n) => window.DIAGRAMS[n] ? window.DIAGRAMS[n]() : window.FIGS && window.FIGS[n] ? window.FIGS[n]() : '');
 
   /* ---------- countdown ---------- */
   const EXAM = Date.UTC(2026, 11, 20, 5, 0, 0); // Sun 20 Dec 2026, 08:00 Riyadh (UTC+3)
@@ -62,6 +64,7 @@
       <section class="card">
         <h2>Practise everything</h2>
         <div class="grid2">
+          <a class="btn wide" href="#/pack/biology/mcq">📘 School revision pack questions</a>
           <a class="btn" href="#/quiz/all">🎯 Mixed quiz</a>
           <a class="btn" href="#/cards/all">🃏 Flashcards</a>
           <a class="btn" href="#/paper/all">📝 Mock exam paper</a>
@@ -111,7 +114,7 @@
     const pane = $('#pane');
     if (tab === 'notes') {
       const dg = l.diagram && window.DIAGRAMS[l.diagram] ? window.DIAGRAMS[l.diagram]() : '';
-      pane.innerHTML = `<div class="card notes"><p class="lead">${esc(l.intro)}</p>${dg}${l.notes}</div>`;
+      pane.innerHTML = `<div class="card notes"><p class="lead">${esc(l.intro)}</p>${dg}${withDiagrams(l.notes)}</div>`;
     } else if (tab === 'terms') {
       pane.innerHTML = `<div class="card"><dl class="terms">${l.terms.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
     } else if (tab === 'quiz') { runQuiz(pane, l.id); }
@@ -127,9 +130,9 @@
     qs = shuffle(qs);
     return n ? qs.slice(0, n) : qs;
   }
-  function runQuiz(el, scope) {
-    const single = !!byId[scope];
-    const qs = buildQs(scope, single ? 0 : 15);
+  function runQuiz(el, scope, list) {
+    const single = !!byId[scope] && !list;
+    const qs = list ? list.slice() : buildQs(scope, single ? 0 : 15);
     let i = 0, score = 0;
     const show = () => {
       if (i >= qs.length) {
@@ -138,14 +141,14 @@
         el.innerHTML = `<div class="card center result">
           <p class="big-score">${score}/${qs.length}</p><p>${p >= 80 ? 'Excellent! 🔥' : p >= 60 ? 'Good work. Review the ones you missed. 👍' : 'Keep going. Read the notes again, then retry. 💪'}</p>
           <button class="btn" id="again">Try again</button></div>`;
-        $('#again', el).onclick = () => runQuiz(el, scope);
+        $('#again', el).onclick = () => runQuiz(el, scope, list);
         return;
       }
       const { l, q } = qs[i];
       const [text, opts, ans, why] = q;
       const order = shuffle(opts.map((o, k) => k));
       el.innerHTML = `<div class="card quiz">
-        <div class="qmeta"><span>Question ${i + 1} of ${qs.length}</span><span class="tag ${l.subject.color}">${l.code}</span></div>
+        <div class="qmeta"><span>Question ${i + 1} of ${qs.length}</span><span>${q[4] === 'pack' ? '<span class="tag pack">Revision pack</span> ' : ''}<span class="tag ${l.subject.color}">${l.code}</span></span></div>
         <div class="bar thin"><span style="width:${pct(i, qs.length)}%"></span></div>
         <p class="q">${esc(text)}</p>
         <div class="opts">${order.map(k => `<button class="opt" data-k="${k}">${esc(opts[k])}</button>`).join('')}</div>
@@ -194,10 +197,10 @@
   }
 
   /* ---------- exam-style written questions with mark scheme ---------- */
-  function runPaper(el, scope) {
-    const single = !!byId[scope];
+  function runPaper(el, scope, list) {
+    const single = !!byId[scope] || !!list;
     let qs = [];
-    scopeLessons(scope).forEach(l => l.exam.forEach(q => qs.push({ l, q })));
+    if (list) qs = list.slice(); else scopeLessons(scope).forEach(l => l.exam.forEach(q => qs.push({ l, q })));
     if (!single) {
       // a balanced paper: pick questions from every lesson, keep lesson order like a real paper
       const per = scope === 'all' ? 2 : 3;
@@ -212,12 +215,12 @@
       </div>
       ${qs.map(({ l, q }, k) => `
         <div class="card eq" data-k="${k}">
-          <div class="qmeta"><span class="cmd">${q.cmd}</span><span class="tag ${l.subject.color}">${l.code}</span></div>
-          <p class="q"><b>${k + 1}.</b> ${esc(q.q)} <span class="marks">[${q.marks}]</span></p>
+          <div class="qmeta"><span class="cmd">${q.cmd}</span><span>${q.pack ? '<span class="tag pack">Revision pack</span> ' : ''}<span class="tag ${l.subject.color}">${l.code}</span></span></div>
+          <p class="q"><b>${k + 1}.</b> ${esc(q.q)} <span class="marks">[${q.marks}]</span></p>${fig(q.fig)}
           <textarea rows="${Math.min(2 + q.marks, 6)}" placeholder="Your answer…"></textarea>
           <button class="btn ghost reveal">Mark it</button>
           <div class="ms" hidden>
-            <p class="small muted">Mark scheme: 1 mark for each point${q.max ? `, max ${q.max}` : ''}</p>
+            ${fig(q.msfig)}<p class="small muted">Mark scheme: 1 mark for each point${q.max ? `, max ${q.max}` : ''}</p>
             ${q.ms.map((m, j) => `<label class="mp"><input type="checkbox" data-j="${j}"> ${esc(m)}</label>`).join('')}
             ${q.tip ? `<p class="tipline">💡 ${esc(q.tip)}</p>` : ''}
             <p class="got">You got <b>0</b>/${q.marks}</p>
@@ -235,7 +238,7 @@
         $('.got b', card).textContent = marks[k]; upd();
       });
     });
-    const np = $('#newp', el); if (np) np.onclick = () => { runPaper(el, scope); window.scrollTo(0, 0); };
+    const np = $('#newp', el); if (np) np.onclick = () => { runPaper(el, scope, list); window.scrollTo(0, 0); };
   }
 
   function practiceView(kind, scope) {
@@ -251,11 +254,27 @@
     window.scrollTo(0, 0);
   }
 
+  function packView(sid, mode) {
+    sid = subj(sid) ? sid : 'biology'; mode = mode === 'written' ? 'written' : 'mcq';
+    const s = subj(sid); setTheme(s.color); nav('exam');
+    const items = window.PACK.filter(p => p.s === sid && p.type === (mode === 'mcq' ? 'mcq' : 'written'));
+    app.innerHTML = `<a class="back" href="#/exam">‹ Exam practice</a>
+      <header class="phead"><span class="emoji big">📘</span><div><h1>School revision pack</h1><p class="muted">${s.name}: the pack's own questions, with checked answers</p></div></header>
+      <nav class="seg">${order.map(x => `<a href="#/pack/${x}/${mode}" class="${x === sid ? 'on' : ''}">${subj(x).name}</a>`).join('')}</nav>
+      <nav class="seg">${[['mcq', 'Section 1: Multiple choice'], ['written', 'Section 2: Written']].map(([k, n]) => `<a href="#/pack/${sid}/${k}" class="${k === mode ? 'on' : ''}">${n}</a>`).join('')}</nav>
+      <div id="pane"></div>`;
+    const pane = $('#pane');
+    if (mode === 'mcq') runQuiz(pane, sid, items.map(p => ({ l: byId[p.l], q: [p.q, p.o, p.a, p.why, 'pack'] })));
+    else runPaper(pane, sid, items.map(p => ({ l: byId[p.l], q: Object.assign({ pack: true }, p) })));
+    window.scrollTo(0, 0);
+  }
+
   function examHub() {
     setTheme('all'); nav('exam');
     app.innerHTML = `
       <header class="phead"><div><h1>Exam practice</h1><p class="muted">Cambridge-style questions across all three sciences</p></div></header>
       <div class="list">
+        <a class="row" href="#/pack/biology/mcq"><span class="emoji">📘</span><span class="grow"><b>School revision pack</b><small>Every question from your pack, with correct answers and mark schemes</small></span><span class="chev">›</span></a>
         <a class="row" href="#/paper/all"><span class="emoji">📝</span><span class="grow"><b>Mock exam paper</b><small>Written questions with marks and a mark scheme, from every lesson</small></span><span class="chev">›</span></a>
         <a class="row" href="#/quiz/all"><span class="emoji">🎯</span><span class="grow"><b>Mixed quiz</b><small>15 random multiple-choice questions</small></span><span class="chev">›</span></a>
         <a class="row" href="#/cards/all"><span class="emoji">🃏</span><span class="grow"><b>All flashcards</b><small>Key facts and definitions</small></span><span class="chev">›</span></a>
@@ -283,6 +302,7 @@
     else if (p[0] === 'l') lessonView(p[1], p[2]);
     else if (['quiz', 'cards', 'paper'].includes(p[0])) practiceView(p[0], p[1] || 'all');
     else if (p[0] === 'exam') examHub();
+    else if (p[0] === 'pack') packView(p[1], p[2]);
     else if (p[0] === 'skills') skillsView();
     else home();
   }
