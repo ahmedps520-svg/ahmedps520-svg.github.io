@@ -281,7 +281,7 @@
     <line x1="60" y1="20" x2="220" y2="20" class="dim2" marker-end="url(#ah)" marker-start="url(#ah)"/>${t(140, 14, 'A', 'lbl b', 'middle')}
     <line x1="60" y1="95" x2="60" y2="50" class="dim2" marker-end="url(#ah)"/>${t(48, 78, 'B', 'lbl b', 'middle')}
     <line x1="100" y1="110" x2="180" y2="110" class="dim2" marker-end="url(#ah)" marker-start="url(#ah)"/>${t(140, 126, 'C', 'lbl b', 'middle')}
-    <line x1="220" y1="45" x2="300" y2="145" class="dim2"/><line x1="232" y1="45" x2="232" y2="145" class="dim2" marker-end="url(#ah)" marker-start="url(#ah)"/>${t(244, 100, 'D', 'lbl b', 'middle')}
+    <line x1="220" y1="47" x2="220" y2="143" class="dim2" marker-end="url(#ah)" marker-start="url(#ah)"/>${t(232, 80, 'D', 'lbl b', 'middle')}
   `, 'A, B, C and D mark distances on a sound wave');
   F.interfere = (k, ans) => {
     k = k || 'B';
@@ -306,15 +306,15 @@
     let ticks = ''; [4, 2, 0, -2, -4].forEach(v => ticks += t(x0 - 8, cy - v * sy + 4, v, 'lbl s', 'end'));
     return W('0 0 360 210', `${grid(x0, y0, w, h, 9, 8)}<line x1="${x0}" y1="${cy}" x2="${x0 + w}" y2="${cy}" class="axis2"/>${ticks}
       <path d="${path(4, 8)}" class="wave w2"/><path d="${path(1, 4)}" class="wave"/>
-      ${t(x0 + 2 * sx, y0 - 5, 'waveform B', 'lbl b', 'middle')}${t(x0 + 5 * sx, cy - 1.3 * sy, 'A', 'lbl b', 'middle')}
-      ${t(10, 14, 'displacement (cm)', 'lbl s')}${t(x0 + w, y0 + h + 16, 'time →', 'lbl s', 'end')}`, 'Waveform A (orange) and waveform B (dark)');
+      ${t(x0 + 3.2 * sx, y0 + 14, 'waveform B', 'lbl b')}${t(x0 + 5 * sx, cy - 1.3 * sy, 'A', 'lbl b', 'middle')}
+      ${t(4, 12, 'cm', 'lbl s')}${t(x0 + w, y0 + h + 16, 'time →', 'lbl s', 'end')}`, 'Waveform A is the small wave, waveform B the big one');
   };
   F.hearing = () => {
     const x0 = 70, y0 = 15, h = 180, dec = h / 6, Y = f => y0 + h - Math.log10(f) * dec;
     let g = ''; [1, 10, 100, 1000, 10000, 100000, 1000000].forEach(f => { g += `<line x1="${x0}" y1="${Y(f)}" x2="350" y2="${Y(f)}" class="gridl"/>` + t(x0 - 6, Y(f) + 4, f.toLocaleString('en-US'), 'lbl s', 'end'); });
     const bars = [['goldfish', 20, 3000], ['raccoon', 100, 40000], ['mouse', 1000, 90000], ['bat', 2000, 110000]];
     bars.forEach(([n, lo, hi], i) => { const x = x0 + 25 + i * 68; g += `<rect x="${x}" y="${Y(hi)}" width="34" height="${Y(lo) - Y(hi)}" class="barfill"/>` + t(x + 17, y0 + h + 16, n, 'lbl s', 'middle'); });
-    g += `<line x1="${x0}" y1="${Y(20000)}" x2="350" y2="${Y(20000)}" class="dim"/>` + t(350, Y(20000) - 4, '20 000 Hz', 'lbl s', 'end');
+    g += `<line x1="${x0}" y1="${Y(20000)}" x2="350" y2="${Y(20000)}" class="dim"/>` + t(x0 + 3, Y(20000) - 5, '20 000 Hz', 'lbl s');
     return W('0 0 360 215', g + t(4, 12, 'Hz', 'lbl s'), 'Frequencies different animals can hear (each line is 10× the one below)');
   };
   F.urinaryLetters = () => D.urinary().replace(/>Kidney</, '>A<').replace(/>Ureter</, '>B<').replace(/>Bladder</, '>C<').replace(/>Urethra</, '>D<').replace(/Human urinary system: kidney → ureter → bladder → urethra/g, 'Human excretory system');
