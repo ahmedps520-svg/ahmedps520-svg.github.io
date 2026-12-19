@@ -32,25 +32,26 @@
     ${arrow(196, 220, 196, 130)}
     ${t(204, 190, 'Water moves')}${t(204, 206, 'up the xylem')}
     ${arrow(285, 108, 330, 70)}${arrow(70, 138, 28, 105)}
-    ${t(250, 55, 'Water vapour leaves')}${t(250, 70, 'through stomata')}
+    ${t(222, 38, 'Water vapour leaves')}${t(222, 53, 'through stomata')}
     ${t(6, 90, 'Transpiration')}
-    ${arrow(240, 285, 214, 285)}
-    ${t(244, 280, 'Root hair cells take in')}${t(244, 294, 'water (osmosis) + minerals')}
+    ${arrow(96, 262, 136, 268)}
+    ${t(6, 282, 'Root hair cells take in')}${t(6, 296, 'water (osmosis) + minerals')}
   `, 'Water travels from soil → root hairs → xylem → leaves → out of stomata');
 
-  D.xylemPhloem = () => W('0 0 360 280', `
-    <rect x="40" y="30" width="60" height="210" class="tube xy"/>
-    ${[60, 90, 120, 150, 180, 210].map(y => `<line x1="40" y1="${y}" x2="100" y2="${y}" class="lignin"/>`).join('')}
-    ${arrow(70, 225, 70, 45)}
-    ${t(70, 262, 'XYLEM', 'lbl b', 'middle')}
-    ${t(112, 60, '• dead cells')}${t(112, 78, '• hollow, no end walls')}${t(112, 96, '• lignin walls')}${t(112, 114, '• water + minerals, UP only')}
-    <rect x="230" y="30" width="56" height="210" class="tube ph"/>
-    ${[95, 165].map(y => `<line x1="230" y1="${y}" x2="286" y2="${y}" class="sieve"/>`).join('')}
-    <rect x="288" y="40" width="18" height="190" rx="6" class="comp"/>
-    ${arrow(250, 130, 250, 45)}${arrow(266, 140, 266, 225)}
-    ${t(258, 262, 'PHLOEM', 'lbl b', 'middle')}
-    ${t(150, 160, '• living cells', 'lbl')}${t(150, 178, '• sieve plates', 'lbl')}${t(150, 196, '• sugars, UP + DOWN', 'lbl')}
-    ${t(310, 140, 'companion', 'lbl s')}${t(310, 152, 'cell', 'lbl s')}
+  D.xylemPhloem = () => W('0 0 360 320', `
+    <rect x="45" y="20" width="56" height="180" class="tube xy"/>
+    ${[45, 75, 105, 135, 165].map(y => `<line x1="45" y1="${y}" x2="101" y2="${y}" class="lignin"/>`).join('')}
+    ${arrow(73, 190, 73, 32)}
+    ${t(73, 222, 'XYLEM', 'lbl b', 'middle')}
+    ${t(10, 246, '• dead cells, hollow tubes')}${t(10, 264, '• no end walls')}${t(10, 282, '• lignin in walls')}${t(10, 300, '• water + minerals, UP only')}
+    <rect x="210" y="20" width="50" height="180" class="tube ph"/>
+    ${[80, 140].map(y => `<line x1="210" y1="${y}" x2="260" y2="${y}" class="sieve"/>`).join('')}
+    <rect x="262" y="30" width="16" height="160" rx="6" class="comp"/>
+    ${arrow(226, 110, 226, 32)}${arrow(244, 110, 244, 190)}
+    ${t(235, 222, 'PHLOEM', 'lbl b', 'middle')}
+    ${t(190, 246, '• living cells')}${t(190, 264, '• sieve plates')}${t(190, 282, '• sugars (food),')}${t(198, 300, 'UP and DOWN')}
+    ${t(284, 100, 'companion', 'lbl s')}${t(284, 113, 'cell', 'lbl s')}
+    ${t(284, 145, 'sieve', 'lbl s')}${t(284, 158, 'plate', 'lbl s')}
   `, 'Xylem (left) and phloem (right)');
 
   D.excretionOrgans = () => W('0 0 360 210', `
@@ -72,12 +73,12 @@
     ${t(300, 170, 'Ureter', 'lbl b')}
     ${t(236, 262, 'Bladder', 'lbl b')}
     ${t(200, 310, 'Urethra', 'lbl b')}
-    ${t(206, 20, 'Renal artery (red) brings blood in', 'lbl s')}
-    ${t(206, 34, 'Renal vein (blue) takes it out', 'lbl s')}
+    ${t(8, 250, 'Red: renal artery', 'lbl s')}${t(8, 263, '(blood in, with urea)', 'lbl s')}
+    ${t(8, 284, 'Blue: renal vein', 'lbl s')}${t(8, 297, '(cleaned blood out)', 'lbl s')}
   `, 'Human urinary system: kidney → ureter → bladder → urethra');
 
   /* atom with shells: electrons array per shell, optional crossed set */
-  function atom(cx, cy, sym, shells, mark = 'dot', r0 = 18, gap = 14) {
+  function atom(cx, cy, sym, shells, mark = 'dot', gained = 0, r0 = 18, gap = 14) {
     let s = `<circle cx="${cx}" cy="${cy}" r="12" class="nuc"/>${t(cx, cy + 5, sym, 'lbl b', 'middle')}`;
     shells.forEach((n, i) => {
       const r = r0 + i * gap;
@@ -85,7 +86,9 @@
       for (let k = 0; k < n; k++) {
         const a = (2 * Math.PI * k) / n - Math.PI / 2;
         const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-        s += mark === 'dot' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" class="e"/>`
+        const last = i === shells.length - 1 && k >= n - gained;
+        const m = last ? (mark === 'dot' ? 'cross' : 'dot') : mark;
+        s += m === 'dot' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" class="e"/>`
           : `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" class="x" text-anchor="middle">×</text>`;
       }
     });
@@ -99,24 +102,30 @@
     ${t(170, 30, '1 electron moves', 'lbl s', 'middle')}
     ${t(75, 150, 'Na 2,8,1', 'lbl', 'middle')}${t(270, 150, 'Cl 2,8,7', 'lbl', 'middle')}
     ${atom(75, 220, 'Na', [2, 8], 'dot')}
-    ${atom(270, 220, 'Cl', [2, 8, 8], 'cross')}
+    ${atom(270, 220, 'Cl', [2, 8, 8], 'cross', 1)}
     ${t(120, 190, '+', 'big', 'middle')}${t(320, 190, '−', 'big', 'middle')}
-    ${t(75, 292, 'Na⁺ (2,8)', 'lbl b', 'middle')}${t(270, 292, 'Cl⁻ (2,8,8)', 'lbl b', 'middle')}
+    ${t(180, 174, '• = sodium electron   × = chlorine electron', 'lbl s', 'middle')}${t(75, 292, 'Na⁺ (2,8)', 'lbl b', 'middle')}${t(270, 292, 'Cl⁻ (2,8,8)', 'lbl b', 'middle')}
   `, 'Sodium gives one electron to chlorine → Na⁺ and Cl⁻');
 
   D.covalent = () => {
-    // water: O outer shell overlapping two H shells
-    const O = [180, 120], R = 44, rH = 30;
-    const H1 = [110, 170], H2 = [250, 170];
-    let s = `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" class="shell"/><circle cx="${H1[0]}" cy="${H1[1]}" r="${rH}" class="shell"/><circle cx="${H2[0]}" cy="${H2[1]}" r="${rH}" class="shell"/>`;
-    s += t(O[0], O[1] + 6, 'O', 'big', 'middle') + t(H1[0] - 6, H1[1] + 6, 'H', 'big', 'middle') + t(H2[0] + 6, H2[1] + 6, 'H', 'big', 'middle');
-    // lone pairs (dots) on oxygen
-    [[160, 84], [172, 80], [200, 84], [188, 80]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="3.4" class="e"/>`);
-    // bonding pairs: O dot + H cross in overlaps
-    s += `<circle cx="146" cy="142" r="3.4" class="e"/><text x="138" y="157" class="x" text-anchor="middle">×</text>`;
-    s += `<circle cx="214" cy="142" r="3.4" class="e"/><text x="222" y="157" class="x" text-anchor="middle">×</text>`;
+    // water: O outer shell overlapping two H shells; shared pairs sit in the overlaps
+    const O = [180, 120], R = 44, rH = 30, d = 60;
+    let s = `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" class="shell"/>` + t(O[0], O[1] + 7, 'O', 'big', 'middle');
+    [145, 35].forEach(deg => {
+      const a = deg * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+      const H = [O[0] + d * ux, O[1] + d * uy];
+      s += `<circle cx="${H[0].toFixed(1)}" cy="${H[1].toFixed(1)}" r="${rH}" class="shell"/>`;
+      s += t((H[0] + 12 * ux).toFixed(1), (H[1] + 12 * uy + 7).toFixed(1), 'H', 'big', 'middle');
+      const m = (R + d - rH) / 2, cx = O[0] + m * ux, cy = O[1] + m * uy, px = -uy, py = ux;
+      s += `<circle cx="${(cx + 5 * px).toFixed(1)}" cy="${(cy + 5 * py).toFixed(1)}" r="3.4" class="e"/>`;
+      s += `<text x="${(cx - 5 * px).toFixed(1)}" y="${(cy - 5 * py + 4).toFixed(1)}" class="x" text-anchor="middle">×</text>`;
+    });
+    [-60, -80, -100, -120].forEach(deg => {
+      const a = deg * Math.PI / 180;
+      s += `<circle cx="${(O[0] + R * Math.cos(a)).toFixed(1)}" cy="${(O[1] + R * Math.sin(a)).toFixed(1)}" r="3.4" class="e"/>`;
+    });
     s += t(20, 250, '• = oxygen electron   × = hydrogen electron', 'lbl s');
-    s += t(20, 270, 'Each overlap holds one shared pair = one covalent bond', 'lbl s');
+    s += t(20, 268, 'Each overlap holds one shared pair = one covalent bond', 'lbl s');
     s += t(20, 30, 'Water, H₂O', 'lbl b');
     s += t(20, 48, 'O has 8 outer electrons, each H has 2', 'lbl s');
     return W('0 0 360 285', s, 'Dot-and-cross diagram of water (outer shells only)');
@@ -135,11 +144,11 @@
     g += t(85, 25, 'Graphite', 'lbl b', 'middle') + t(10, 170, '3 bonds per C · layers slide', 'lbl s') + t(10, 186, 'free electrons → conducts', 'lbl s');
     // diamond: each atom 4 bonds (2D sketch)
     let d = '';
-    const pts = [[260, 70], [230, 100], [290, 100], [260, 130], [200, 70], [320, 70], [200, 130], [320, 130], [260, 40], [260, 160]];
-    const links = [[0, 1], [0, 2], [0, 4], [0, 5], [0, 8], [3, 1], [3, 2], [3, 6], [3, 7], [3, 9], [1, 4], [1, 6], [2, 5], [2, 7]];
+    const pts = [[260, 70], [230, 100], [290, 100], [260, 130], [200, 70], [320, 70], [200, 130], [320, 130]];
+    const links = [[0, 1], [0, 2], [0, 4], [0, 5], [3, 1], [3, 2], [3, 6], [3, 7], [1, 4], [1, 6], [2, 5], [2, 7]];
     links.forEach(([a, b]) => d += `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" class="bond"/>`);
     pts.forEach(([x, y]) => d += `<circle cx="${x}" cy="${y}" r="5" class="catom"/>`);
-    d += t(260, 25, 'Diamond', 'lbl b', 'middle') + t(196, 186, '4 bonds per C · rigid, very hard', 'lbl s');
+    d += t(260, 25, 'Diamond', 'lbl b', 'middle') + t(196, 172, 'each inner C makes 4 bonds', 'lbl s') + t(196, 186, 'rigid 3D network, very hard', 'lbl s');
     return W('0 0 360 200', g + d, 'Graphite (layers) and diamond (rigid 3D network)');
   };
 

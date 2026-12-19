@@ -255,7 +255,7 @@ window.SUBJECTS.push({
     exam: [
       { cmd: 'Define', marks: 1, q: 'Define excretion.', ms: ['removal of waste products of metabolism / of chemical reactions in cells (allow: toxic substances or substances in excess)'], tip: '“Define” = the exact meaning. Learn the definition word for word.' },
       { cmd: 'Explain', marks: 2, q: 'Explain why removing faeces from the body is NOT an example of excretion.', ms: ['faeces is undigested food', 'it has not been made by metabolism / has never been inside body cells', '(so it is egestion)'], max: 2, tip: 'Explain = give the reason, not just the name.' },
-      { cmd: 'Complete', marks: 3, q: 'Complete the table: name the organ that removes each waste. (a) carbon dioxide (b) urea (c) sweat.', ms: ['(a) lungs', '(b) kidneys', '(c) skin'], tip: 'One mark for each correct box.' },
+      { cmd: 'Name', marks: 3, q: 'Name the organ that removes each of these wastes from the body: (a) carbon dioxide (b) urea (c) sweat.', ms: ['(a) lungs', '(b) kidneys', '(c) skin'], tip: 'One mark for each correct organ.' },
       { cmd: 'Describe', marks: 2, q: 'Describe how urea is produced in the body.', ms: ['excess amino acids / protein', 'broken down in the liver (to form urea)'], tip: 'Mention WHERE (liver) and FROM WHAT (excess amino acids).' }
     ]
   },
@@ -276,7 +276,7 @@ window.SUBJECTS.push({
 <tr><td><b>Bladder</b></td><td>Stores urine</td></tr>
 <tr><td><b>Urethra</b></td><td>Tube carrying urine out of the body</td></tr>
 </table>
-<p class="tip">Order of urine: <b>kidney → ureter → bladder → urethra</b>. Don't mix up <b>ureter</b> (kidney to bladder) and <b>urethra</b> (bladder to outside). Tip: ureth<b>ra</b> is the one that's “out of the bladder” and comes <b>last</b> alphabetically too (ureter, urethra).</p>
+<p class="tip">Order of urine: <b>kidney → ureter → bladder → urethra</b>. Don't mix up <b>ureter</b> (kidney to bladder) and <b>urethra</b> (bladder to outside).</p>
 
 <h3>How a kidney cleans blood</h3>
 <p>Each kidney contains about a <b>million tiny tubules</b> called <b>nephrons</b>. Each one works in two main stages:</p>

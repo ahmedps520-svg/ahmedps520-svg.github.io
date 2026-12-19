@@ -103,7 +103,7 @@ O (2,6) gains 2 electrons → O<sup>2−</sup> (2,8)
       { cmd: 'Explain', marks: 2, q: 'Explain why solid sodium chloride does not conduct electricity, but sodium chloride solution does.', ms: ['in the solid the ions are fixed in place / cannot move', 'in solution the ions are free to move (and carry charge)'], tip: 'Talk about IONS, not electrons. Saying “electrons move” scores 0.' },
       { cmd: 'Explain', marks: 2, q: 'Explain why magnesium oxide has a very high melting point.', ms: ['giant (ionic) lattice', 'strong (electrostatic) attraction between oppositely charged ions', 'lots of energy needed to overcome the attractions'], max: 2, tip: 'Structure + strong forces + lots of energy.' },
       { cmd: 'Write', marks: 2, q: 'Write the formula for (a) magnesium chloride (Mg²⁺, Cl⁻) and (b) sodium oxide (Na⁺, O²⁻).', ms: ['(a) MgCl₂', '(b) Na₂O'], tip: 'Balance the charges so they add up to zero.' },
-      { cmd: 'Draw', marks: 2, q: 'Draw diagrams to show the electron arrangement of a magnesium ion and an oxide ion. Show the charges.', ms: ['Mg²⁺ drawn with 2,8 electrons and charge 2+', 'O²⁻ drawn with 2,8 electrons and charge 2−'], tip: 'Put the ion in square brackets with the charge at top right.' }
+      { cmd: 'Draw', marks: 2, q: 'Draw diagrams to show the electron arrangement of a magnesium ion and an oxide ion. Show the charges.', ms: ['Mg²⁺ drawn with 2,8 electrons and charge 2+', 'O²⁻ drawn with 2,8 electrons and charge 2−'], tip: 'Draw it on paper, then check. Put each ion in square brackets with the charge at top right.' }
     ]
   },
   /* ───────────────────────── 10.5 ───────────────────────── */

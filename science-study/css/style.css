@@ -20,6 +20,7 @@ body[data-theme="chem"] { --acc: var(--chem); --acc-soft: var(--chem-soft); }
 body[data-theme="phys"] { --acc: var(--phys); --acc-soft: var(--phys-soft); }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--acc); text-decoration: none; }
