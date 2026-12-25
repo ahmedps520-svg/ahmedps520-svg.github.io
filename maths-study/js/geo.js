@@ -158,7 +158,7 @@
   F.turn = () => { const a = [110, 95, 120, 105, 110], pts = fit(fromAngles(a, [34, 30, 28], 0), 72, 58, 0).map(p => [p[0] + 14, p[1] + 8]), n = 5; const names = 'abcde';
     return svg(100, 78, poly(pts) + pts.map((v, i) => { const pr = pts[(i + n - 1) % n], nx = pts[(i + 1) % n], E = P(v, 13, dir(pr, v)); return line(v, E, 'ds') + ang(v, E, nx, it(names[i]), 6, 'ax', 10.5); }).join(''), 'Exterior angles of a pentagon'); };
   /* tiles round a point */
-  F.tile = (n, k) => { n = +n; k = +k; const c = [50, 38], s = n === 6 ? 19 : 22, inA = 180 - 360 / n; let g = '';
+  F.tile = (n, k) => { n = +n; k = +k; const c = [50, 38], s = n === 6 ? 19 : n > 6 ? 17 : 22, inA = 180 - 360 / n; let g = '';
     for (let j = 0; j < k; j++) { const pts = [c]; let h = 90 + (360 - k * inA) / 2 + j * inA, p = c; for (let i = 0; i < n - 1; i++) { p = P(p, s, h); pts.push(p); h += 360 / n; } g += poly(pts); }
     const gap = 360 - k * inA; if (gap > 1) g += arc(c, 11, 90 - gap / 2, 90 + gap / 2, 'ax') + txt([50, 22], it('g'));
     const all = [...g.matchAll(/([\d.-]+),([\d.-]+)/g)]; const ys = all.map(m => +m[2]), y0 = Math.min(...ys) - 3, y1 = Math.max(...ys) + 3;
@@ -169,7 +169,7 @@
     hexa: [[120, 110, 135, 125, 100, 130], [30, 24, 26, 34], ['120°', '110°', '135°', '125°', it('y'), '130°'], 100, 72],
     alg: [[72, 108, 72, 108], [46, 30], ['2' + it('x'), '3' + it('x'), '2' + it('x'), '3' + it('x')], 100, 60],
     mockpent: [[105, 118, 90, 132, 95], [44, 24, 34], ['105°', '118°', '', '132°', it('w')], 100, 72],
-    mockquad: [[80, 110, 60, 110], [44, 34], ['2' + it('a'), '3' + it('a') + ' − 10°', it('a') + ' + 20°', '110°'], 100, 66, 14]
+    mockquad: [[80, 110, 60, 110], [44, 34], ['2' + it('a'), '3' + it('a') + ' − 10°', it('a') + ' + 20°', '110°'], 100, 66, 16.5]
   };
   F.irr = id => { const [a, l, lab, w, h, lr] = IRR[id]; return irregular(a, l, lab, w, h, 0, 6, lr || 11.5); };
   F.con = id => conSvg(CON[id]());
