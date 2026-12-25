@@ -61,6 +61,18 @@ h1,h2,p{margin:0}h1{font:bold italic clamp(32px,8vmin,78px)/1 Arial;letter-spaci
 #guide{display:grid;gap:2vh;width:min(36vw,355px);line-height:1.4;font-size:clamp(12px,2vmin,16px)}
 #pause{flex-direction:row;gap:5vw}
 #shop>div{width:min(400px,90vw);display:grid;gap:10px}
+#shopActions{display:flex;gap:10px}
+#leave,#street{font:bold 13px Arial;min-height:44px;flex:1;justify-content:center;padding:0 6px}
+#street{border:1px solid #fff7}
+@media(max-height:485px){
+ #shop>div{width:min(600px,89vw);gap:7px}
+ #shop #wares{grid-template-columns:1fr 1fr;gap:6px!important}
+ #shop .choice{padding:9px 12px;font-size:13px;min-height:37px}
+ #shop .choice:last-child{grid-column:1/-1}
+ #shop h1{font-size:26px}
+ #leave,#street{height:40px;min-height:40px}
+}
+@media(max-height:305px){#shop h1{display:none}#shop>div{gap:4px}#shop .choice{min-height:32px;padding:6px}}
 .choice{padding:13px 16px;background:#fff1;display:flex;justify-content:space-between}.choice b{color:var(--acid)}
 #load{position:absolute;inset:0;display:grid;place-content:center;background:#161123;color:var(--acid);text-align:center}
 @media(orientation:portrait){
@@ -110,7 +122,7 @@ h1,h2,p{margin:0}h1{font:bold italic clamp(32px,8vmin,78px)/1 Arial;letter-spaci
 <p><span style="color:#e5fd72">◆ Job</span> &nbsp; <span style="color:#67ffe1">＋ Shop</span> &nbsp; <span style="color:#ff7258">● Hostile</span> &nbsp; <span style="color:#ffb350">▲ Ramp</span></p>
 <p id="instructions"></p><button id="resume" class="primary">RESUME <b><svg viewBox="0 0 24 24" style="display:block"><path d="M4 6V3H21V20H18V8L5 21L3 19L16 6Z"/></svg></b></button>
 </div></div>
-<div id="shop" class="screen panel" hidden><div><small class="micro" id="wallet"></small><h1 id="shopname"></h1><div id="wares" style="display:grid;gap:8px"></div><button id="leave" class="primary">BACK TO STORE <b><svg viewBox="0 0 24 24" style="display:block"><path d="M4 6V3H21V20H18V8L5 21L3 19L16 6Z"/></svg></b></button></div></div>
+<div id="shop" class="screen panel" hidden><div><small class="micro" id="wallet"></small><h1 id="shopname"></h1><div id="wares" style="display:grid;gap:8px"></div><div id="shopActions"><button id="leave" class="primary">BACK TO AISLE</button><button id="street">EXIT STORE</button></div></div></div>
 <div id="over" class="screen panel" hidden><h1>LIGHTS OUT</h1><p id="result"></p><button class="primary" id="restart">RESPAWN <svg viewBox="0 0 24 24" style="display:block"><path d="M4 6V3H21V20H18V8L5 21L3 19L16 6Z"/></svg></button></div>
 <div id="load" class="micro">UNDERTOW &nbsp; / &nbsp; LOADING PORT SOL</div>
 <script>
@@ -284,7 +296,7 @@ function tower(x,z,w,d,h,k,accent,base=0){
 const storeNames=['NIGHT OWL','PIT STOP','RICO’S','SUPPLY CO.'];
 function store(x,z,type){
  origin(x,z,PI/2);let color=[teal,gold,coral,0xb1aaff][type],name=storeNames[type];
- shops.push({x,z,name,type,color});
+ shops.push({x,z,name,type,color,doors:[],open:0,visited:false});
  flat(0,.18,0,17.8,14,0xf2ccb0);
  for(let i=-8;i<=8;i++)for(let j=-6;j<=6;j++)if((i+j)%2===0)flat(i,.187,j,.99,.99,0xad8988);
  solid(0,2.3,-6.8,18,4.6,.4,0x534868);
@@ -308,6 +320,15 @@ function store(x,z,type){
  sign(name,0,3.85,7.4,10,1.47);glow(scene,x+7.55,3.8,z,color,7,.22);
  pool(scene,x+9,.2,z,9,18,color,.38);
  box(0,2.94,6.87,3.76,.3,.26,color,3);
+ for(let side of [-1,1]){
+  box(side*1.95,1.55,7.11,.11,2.8,.13,color,3);
+  box(side*3.22,2.19,7.08,2.2,.83,.08,ink);
+  sign('OPEN',side*3.22,2.18,7.15,2,.64,'#8cffcd');
+ }
+ // Projecting shop signs are readable from either direction along the street.
+ box(-6.9,3.92,8.8,.18,1.16,3.6,ink);
+ for(let side of [-1,1])sign('OPEN',-6.9+side*.105,3.92,8.8,3.3,.94,'#82ffce',side*PI/2);
+ flat(0,.191,7.45,3.7,1.42,ink);flat(0,.194,8.11,3.7,.09,color,3);
  // Upper floors over the walk-in area have no ground-level collision.
  box(0,7,0,17.8,4.7,13.8,0xcba59f);box(0,7.2,6.95,15.8,2.3,.15,ink,2);
  for(let i=-7;i<8;i+=2)box(i,7.2,7.05,.13,2.32,.23,cream);
@@ -357,6 +378,31 @@ bake();
 const depthPass=new T.MeshBasicMaterial({side:T.DoubleSide});scene.overrideMaterial=depthPass;
 renderer.setRenderTarget(sm);renderer.clear();renderer.render(scene,shadowCam);renderer.setRenderTarget(null);scene.overrideMaterial=null;scene.add(skyMesh);
 
+// The doorway itself stays clear for pedestrian routing.
+const glass=new T.MeshBasicMaterial({color:0x79cfe1,transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide});
+for(let s of shops)for(let side of [-1,1]){
+ const panel=new T.Group();scene.add(panel);
+ panel.position.set(s.x+7.01,0,s.z+side*.94);
+ let pane=new T.Mesh(plane,glass);pane.rotation.y=PI/2;pane.scale.set(1.86,2.58,1);pane.position.y=1.49;panel.add(pane);
+ for(let edge of [-1,1]){
+ box(0,1.49,edge*.91,.06,2.6,.065,ink);
+ box(0,1.49+edge*1.25,0,.06,.09,1.87,ink)}
+ box(.05,1.24,-side*.75,.08,.6,.045,cream,1);
+ box(.04,1.03,0,.02,.055,1.84,s.color,3);
+ bake(panel);s.doors.push({panel,side})
+}
+function inShop(s){return abs(player.z-s.z)<8.68&&player.x>s.x-6.6&&player.x<s.x+6.6}
+function front(s){return player.x>=s.x+6.6&&player.x<s.x+12.2&&abs(player.z-s.z)<7.9}
+function updateStores(dt){
+ for(let s of shops){
+ let inside=inShop(s)&&!ride;
+ let open=inside||(!ride&&front(s));
+ if(open&&!s.open)fx(2000,450,.3,.085,true);
+ s.open=clamp(s.open+(open?1:-1)*dt*3.7,0,1);
+ for(let d of s.doors)d.panel.position.z=s.z+d.side*(.94+1.89*s.open);
+ if(!inside)s.visited=false;
+ if(inside&&!s.visited&&player.x<s.x+1.45&&abs(player.z-s.z)<4.6&&mode==='game')shopMenu(s)
+ }}
 const cars=[],people=[],carPaints=[0xff392a,0xffb328,0x76e4e7,0x484275,0xe4d6c5,0x277e92,0xae335d],black=0x151325;
 function vehicle(x,z,a,paint,kind=0,ai=false){
  const root=new T.Group();scene.add(root);
@@ -413,7 +459,7 @@ for(let i of roads){
  }
 function person(x,z,role){
  // Reuse retired officers and defeated crew models across jobs.
- let recycled=people.find(p=>p.hp<=0&&p.role===role);
+ let recycled=people.find(p=>p.hp<=0&&!p.fall&&p.role===role);
  if(recycled){Object.assign(recycled,{x,z,hp:role==='crew'?58:74,retire:false,panic:0,aim:0,cd:.8,timer:0,burst:0,memory:0,last:null});recycled.root.visible=true;return recycled}
  let root=new T.Group(),body=new T.Group();scene.add(root);root.add(body);
  let player=role==='player',gang=role==='crew',cop=role==='cop',armed=role!=='civil';
@@ -442,8 +488,8 @@ function person(x,z,role){
  box(0,.853,0,.422,.09,.303,0x84372e);
  pole([-.188,.92,.16],[.18,1.435,.16],.031,black);
  box(.096,1.064,.184,.25,.146,.082,ink);box(.096,1.1,.232,.176,.011,.023,gold)}
- bake(body);pool(root,0,.16,0,1.4,1.45);
- let p={x,z,role,root,body,limbs,hp:player?100:gang?58:74,a:rand()*τ,cycle:0,cd:.8,burst:0,timer:0,side:rand()>.5?1:-1,aim:0,panic:0,y:0,vy:0};
+ bake(body);let shadow=pool(root,0,.16,0,1.4,1.45);
+ let p={x,z,role,root,body,limbs,shadow,hp:player?100:gang?58:74,a:rand()*τ,cycle:0,cd:.8,burst:0,timer:0,side:rand()>.5?1:-1,aim:0,panic:0,y:0,vy:0};
  root.position.set(x,.13,z);if(!player)people.push(p);return p}
 const player=person(122,32,'player');player.a=0;
 function pose(p,pace,dt){
@@ -520,7 +566,7 @@ function moveStick(e){if(e.pointerId!==stickId)return;
 $('stick').onpointermove=moveStick;
 bind('fire',()=>firing=true,()=>firing=false);bind('leap',()=>{jumpHeld=true;jump()},()=>jumpHeld=false);
 bind('reload',()=>ride?keys.Space=true:reload(),()=>keys.Space=false);
-bind('use',interact);$('context').onclick=interact;
+$('use').onclick=interact;$('context').onclick=interact;
 canvas.onpointerdown=e=>{if(mode!=='game'||look)return;canvas.setPointerCapture(e.pointerId);look={id:e.pointerId,x:e.clientX,y:e.clientY,travel:0,down:tm}};
 canvas.onpointermove=e=>{if(!look||e.pointerId!==look.id)return;
  let dx=e.clientX-look.x,dy=e.clientY-look.y;look.x=e.clientX;look.y=e.clientY;look.travel+=hypot(dx,dy);
@@ -534,7 +580,15 @@ function award(n,message){cash+=n;notify(message+'   +$'+n);fx(420,950,.19)}
 function crime(level){if(!heat){lastSeen={x:player.x,z:player.z};spawnDelay=2.8;}heat=min(3,max(level,heat));search=12+heat*3}
 function jump(){if(!ride&&player.y<.02){player.vy=6.6;fx(130,68,.15,.12,true)}}
 function reload(){if(!ride&&!reloading&&ammo<clip&&stock){reloading=1.12;fx(1900,600,.22,.32,true)}}
+let browsing=null;
+function faceStore(s,enter){
+ Object.assign(player,{x:s.x+(enter?2.6:9.35),z:s.z,y:0,vy:0,aim:0,a:enter?PI/2:-PI/2});
+ yaw=player.a;pitch=.14;pose(player,0,0);s.open=1;updateStores(0);jobs();follow();updateHUD();render()
+}
+$('street').onclick=()=>{resume();faceStore(browsing,false)};
 function shopMenu(s){
+ browsing=s;s.visited=true;
+ if(!inShop(s))faceStore(s,true);
  switchTo('shop');$('shopname').textContent=s.name;
  let list=$('wares');list.innerHTML='';const wallet=()=>$('wallet').textContent='Wallet   $'+cash+'  /  HP '+Math.ceil(player.hp)+'  /  Ammo '+(ammo+stock);wallet();
  for(let [label,cost,can,action] of [
@@ -548,7 +602,7 @@ function shopMenu(s){
  cash-=cost;action();fx(710,1250,.15);wallet();labelIt()};list.appendChild(b)}}
 function near(){
  if(ride)return ride;
- let s=shops.find(s=>abs(player.x-s.x)<6.75&&abs(player.z-s.z)<7.25);if(s)return s;
+ let s=shops.find(s=>inShop(s)||front(s));if(s)return s;
  let c=null,d=4.65;for(let v of cars){let r=dist(v,player);if(r<d&&v.hp>0&&v.y<.6&&!blocked(player,v)){c=v;d=r}}return c}
 function vehicleButtons(){
  $('fire').innerHTML=ride?'GAS':fireIcon;$('fire').setAttribute('aria-label',ride?'Accelerate':'Fire');
@@ -621,7 +675,14 @@ function drive(c,dt){
  if(c.hp<=0){c.speed=0;c.y=0;interact();hurt(30);notify('Wrecked');return}}
  c.speed*=-.35
  }else{c.x=x;c.z=z}
- for(let p of people)if(p.hp>0&&spd>5&&dist(p,c)<1.92&&c.y<1.4){down(p);crime(2);shake=.13;fx(125,42,.23)}
+ if(spd>5&&c.y<1.35)for(let p of people){
+ if(p.hp<=0||dist(p,c)>2.8)continue;
+ const dx=p.x-c.x,dz=p.z-c.z;
+ const lateral=dx*cos(c.a)-dz*sin(c.a),forward=-dx*sin(c.a)-dz*cos(c.a);
+ if(abs(lateral)<1.24&&abs(forward)<2.48){
+ down(p,c,lateral);crime(2);shake=.15;fx(125,42,.23);c.speed*=.94;
+ for(let witness of people)if(witness.role==='civil'&&dist(witness,p)<26)witness.panic=5
+ }}
  let road=height(c.x,c.z);
  if(road>0&&c.y<road+.1&&c.speed>0&&!c.launch){c.y=road;c.vy=0;
  if(road>1.88&&spd>10){c.vy=5+spd*.16;c.y=2.3;c.launch={x:c.x,z:c.z};fx(180,800,.33,.18,true)}}
@@ -709,8 +770,90 @@ function updateEffects(dt){
  for(let i=effects.length-1;i>=0;i--){
  let e=effects[i];e.t-=dt;if(e.v){e.o.position.addScaledVector(e.v,dt);e.v.y-=12*dt}
  if(e.t<=0){scene.remove(e.o);if(e.o.isSprite)e.o.material.dispose();effects.splice(i,1)}}}
-function down(p){
- p.hp=0;p.root.visible=false;
+// Shared ground decals have a dark centre, an irregular edge and scattered drops.
+const bloodMap=texture(256,g=>{
+ let grad=g.createRadialGradient(119,123,6,128,128,86);
+ grad.addColorStop(0,'#480718');grad.addColorStop(.66,'#79071a');grad.addColorStop(1,'#ae1422');
+ g.fillStyle=grad;g.beginPath();
+ for(let i=0;i<=96;i++){
+ let a=i*τ/96,r=75+8*sin(3*a)+5*cos(7*a)+3*sin(13*a)+2*cos(23*a);
+ g.lineTo(128+r*cos(a),128+r*.82*sin(a))}
+ g.closePath();g.fill();
+ for(let i=0;i<85;i++){
+ let a=i*2.4,r=69+(i*37%53),w=1+3.4*(1-(i%11)/11)**2;
+ g.beginPath();g.ellipse(128+r*cos(a),128+.9*r*sin(a),w*1.36,w,a,0,τ);g.fill()}
+ g.strokeStyle='#db545351';g.lineWidth=2;
+ g.beginPath();g.ellipse(125,129,56,40,.23,3.54,4.18);g.stroke()
+});
+const stainMat=new T.MeshBasicMaterial({map:bloodMap,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+const dropMat=new T.MeshBasicMaterial({color:0x9f081c});
+function groundAt(x,z){
+ const a=abs(x),b=abs(z);
+ if(a>128||b>128)return .149;
+ for(let s of shops)if(abs(x-s.x)<8.9&&abs(z-s.z)<7)return .194;
+ if(abs(x-60*Math.round(x/60))>=8&&abs(z-60*Math.round(z/60))>=8)return .15;
+ return max(.022,height(x,z))
+}
+function stain(x,z,a){
+ let mark=new T.Mesh(plane,stainMat);
+ mark.position.set(x,groundAt(x,z)+.006,z);mark.rotation.set(-PI/2,0,a);mark.scale.setScalar(.01);scene.add(mark);return mark
+}
+function spray(x,y,z,vx,vz){
+ for(let i=0;i<19;i++){
+ let o=new T.Mesh(sparkGeo,dropMat),w=.016+rand()*.033;
+ o.scale.set(w,w*1.56,w);o.position.set(x,y,z);scene.add(o);
+ effects.push({o,t:.44+rand()*.2,v:new V(vx*.34+rand()*3-1.5,rand()*3,vz*.34+rand()*3-1.5)})
+ }}
+function updateFalls(dt){
+ for(let p of people){
+ let f=p.fall;if(!f)continue;
+ f.age+=dt;
+ if(f.age>90&&dist(player,p)>70){
+ scene.remove(f.trail);scene.remove(f.pool);p.fall=null;p.root.visible=false;
+ p.root.rotation.set(0,0,0);p.body.rotation.set(0,0,0);p.body.position.set(0,0,0);
+ p.shadow.position.set(0,.16,0);p.shadow.scale.set(1.4,1.45,1);
+ for(let limb of p.limbs)limb.rotation.set(0,0,0);
+ if(p.role==='civil'){p.hp=58;p.panic=0;p.a=pick([0,PI]);pose(p,0,0)}
+ continue}
+ if(f.age>6)continue;
+ if(!f.rest){
+ let dx=f.vx*dt,dz=f.vz*dt;
+ if(!collide(p.x+dx,p.z,.36))p.x+=dx;else f.vx*=-.22;
+ if(!collide(p.x,p.z+dz,.36))p.z+=dz;else f.vz*=-.22;
+ let floorY=groundAt(p.x,p.z);
+ f.vy-=16*dt;f.y+=f.vy*dt;
+ let t=min(1,f.age/f.duration),ease=t*t*(3-2*t),pitch=-ease*PI/2;
+ let ground=floorY+.18+.66*cos(pitch);
+ if(f.y<=ground){
+ f.y=ground;
+ if(t===1&&!f.land){f.land=f.age;f.pool=stain(p.x-.29*sin(f.a),p.z-.29*cos(f.a),f.a);f.pool.renderOrder=2;f.vy=1.24;fx(103,36,.17,.18)}
+ else f.vy=0
+ }
+ let drag=Math.exp(-(f.land?7:1.02)*dt);f.vx*=drag;f.vz*=drag;
+ if(f.land&&f.age-f.land>.82)f.rest=true;
+ // Rotate around the hips while the contact shadow stays on the ground.
+ p.root.position.set(p.x,floorY,p.z);p.body.rotation.set(pitch,f.a,0,'YXZ');
+ p.body.position.set(0,-.84,0).applyQuaternion(p.body.quaternion);
+ p.body.position.y+=f.y-floorY;
+ p.shadow.position.y=.009;p.shadow.rotation.z=f.a;p.shadow.scale.set(1.36,1.4+ease*1.26,1);
+ for(let i=0;i<4;i++){
+ let side=i<2?-1:1,limb=p.limbs[i];
+ limb.rotation.z=side*ease*(i%2?f.spread+(side>0?.43:0):.25);
+ limb.rotation.x=sin(t*PI)*side*(i%2?.84:.56)-.035*ease
+ }}
+ f.trail.scale.setScalar(.66*min(1,f.age*6));
+ if(f.pool){let size=f.size*Math.sqrt(min(1,(f.age-f.land)/3.7));f.pool.scale.set(size,size*.86,1)}
+ }}
+function down(p,car=null,offset=0){
+ p.hp=0;p.root.visible=true;
+ let speed=car?abs(car.speed):0,dir=car?car.a+(car.speed<0?PI:0):yaw;
+ let side=car?(offset>=0?1:-1)*min(5,.7+speed*.16):0;
+ let push=car?min(11,2+speed*.35):1.4;
+ let vx=-sin(dir)*push+cos(dir)*side,vz=-cos(dir)*push-sin(dir)*side;
+ p.fall={age:0,vx,vz,vy:car?min(4.2,speed*.15):.28,y:groundAt(p.x,p.z)+.84,
+ a:atan2(-vx,-vz)+rand()*.55-.275,duration:car?.32:.39,spread:.65+rand()*.44,
+ size:2.06+rand()*.44,trail:stain(p.x,p.z,dir)};
+ spray(p.x,1.06,p.z,vx,vz);
  if(p.role==='crew')award(90,'Crew down');
  if(p.role==='cop')crime(3)}
 function hurt(n){
@@ -833,8 +976,8 @@ let mapTick=0;
 function updateHUD(){
  let job=goal(),d=Math.round(dist(player,job)),o=near(),task=['Take a car','Jump a ramp heading north','Clear the rival crew','Enter '+shops[round].name][stage];
  $('objective').innerHTML='<b class="micro">Coast run &nbsp; / &nbsp; 0'+(stage+1)+'</b><br>'+task+' · '+d+' m';
- $('use').hidden=!o;$('context').hidden=!o||!!ride||mobile;
- if(o){let label=ride?'Exit':o.name?'Shop':o.stolen?'Drive':'Steal';
+ $('use').hidden=!o;$('context').hidden=!o||!!ride||(mobile&&!o.name);
+ if(o){let label=ride?'Exit':o.name?(inShop(o)?'Shop':'Enter'):o.stolen?'Drive':'Steal';
  $('context').textContent=(mobile?'':'[E]  ')+label+(o.name?'  /  '+o.name:ride?' vehicle':o.kind===2?' cruiser':o.kind===1?' SUV':' coupe');$('use').textContent=label.toUpperCase()}
  $('cash').textContent='$'+cash.toLocaleString('en-US');$('health').style.width=player.hp+'%';
  $('heat').innerHTML=heat?(spotted?'':'<small>'+Math.ceil(search)+'s &nbsp;</small>')+'★'.repeat(heat)+'☆'.repeat(3-heat):'';
@@ -881,7 +1024,7 @@ function tick(dt){
  for(let c of cars){traffic(c,dt);animateCar(c)}
  if(engineGain){engineGain.gain.value=ride?.142:0;engineOsc.frequency.value=ride?48+abs(ride.speed)*3.5:48;
  let pursuing=cars.find(c=>c.pursuit);sirenGain.gain.value=pursuing?clamp(1-dist(player,pursuing)/60,0,1)*.082:0;siren.frequency.value=690+260*sin(tm*6)}
- actors(dt);jobs();updateEffects(dt)}
+ actors(dt);jobs();updateStores(dt);updateEffects(dt);updateFalls(dt)}
 let last=performance.now(),frames=0,sample=last;
 function frame(now){
  dt=min(.08,max(.001,(now-last)/1000));last=now;
