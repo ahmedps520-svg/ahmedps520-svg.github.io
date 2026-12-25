@@ -96,8 +96,8 @@
 
   function practiceList() {
     const rows = [
-      ...(window.PACK && window.PACK.length ? [['#/pack/algebra/mcq', 'School revision pack', 'Every question from your pack, with checked answers']] : []),
-      ['#/paper/all', 'Mock exam paper', 'Questions from every lesson, with marks and a mark scheme'],
+      ...(window.PACK && window.PACK.length ? [['#/pack/algebra/mcq', 'School revision pack', 'Every question from the pack, with worked-out answers']] : []),
+      ['#/paper/all', 'Mixed written questions', 'From every lesson, with marks and a mark scheme'],
       ['#/quiz/all', 'Mixed quiz', '15 multiple-choice questions from every lesson'],
       ['#/cards/all', 'Flashcards', 'Rules, facts and key words'],
       ['#/skills', 'How to answer', 'Command words and how marks are given']
@@ -123,6 +123,7 @@
       <ul class="links">
         <li><a href="#/quiz/${s.id}"><span class="grow"><b>Quiz</b><small>15 multiple-choice questions</small></span>${arrowR}</a></li>
         <li><a href="#/cards/${s.id}"><span class="grow"><b>Flashcards</b><small>Rules and key words</small></span>${arrowR}</a></li>
+        <li><a href="#/pack/${s.id}/mcq"><span class="grow"><b>Revision pack</b><small>The school's ${s.name.toLowerCase()} questions</small></span>${arrowR}</a></li>
         <li><a href="#/paper/${s.id}"><span class="grow"><b>Exam questions</b><small>Written, with marks and mark scheme</small></span>${arrowR}</a></li>
       </ul>`;
     window.scrollTo(0, 0);
@@ -291,7 +292,7 @@
     setTheme(scopeColor(scope)); nav(subj(scope) ? scope : 'exam');
     const titles = { quiz: 'Quiz', cards: 'Flashcards', paper: 'Exam questions' };
     const back = subj(scope) ? `#/s/${scope}` : byId[scope] ? `#/l/${scope}` : '#/exam';
-    const first = kind === 'paper' ? 'Full paper' : 'All';
+    const first = kind === 'paper' ? 'All lessons' : 'All';
     app.innerHTML = `<a class="back" href="${back}">← Back</a>
       <header class="lhead"><p class="eyebrow">${esc(scopeName(scope))}</p><h1 class="display sm">${titles[kind]}</h1></header>
       <nav class="tabs">${['all', ...order].map(x => `<a href="#/${kind}/${x}" class="${x === (scope || 'all') ? 'on' : ''}">${x === 'all' ? first : subj(x).name}</a>`).join('')}</nav>
@@ -306,9 +307,9 @@
     const s = subj(sid); setTheme(s.color); nav('exam');
     const items = window.PACK.filter(p => p.s === sid && p.type === (mode === 'mcq' ? 'mcq' : 'written'));
     app.innerHTML = `<a class="back" href="#/exam">← Exam practice</a>
-      <header class="lhead"><p class="eyebrow">AGS Mathematics Department</p><h1 class="display sm">Revision pack</h1><p class="lede">Your school's own questions. The answers here are checked, so trust these over the ones written in your copy.</p></header>
+      <header class="lhead"><p class="eyebrow">AGS Mathematics Department</p><h1 class="display sm">Revision pack</h1><p class="lede">The school's own questions, with every answer worked out and checked. The exam uses this pack a lot. The marks here are a guide, because the pack doesn't print any.</p></header>
       <nav class="tabs">${order.map(x => `<a href="#/pack/${x}/${mode}" class="${x === sid ? 'on' : ''}">${subj(x).name}</a>`).join('')}</nav>
-      <nav class="seg">${[['mcq', 'Section 1 · Multiple choice'], ['written', 'Section 2 · Written']].map(([k, n]) => `<a href="#/pack/${sid}/${k}" class="${k === mode ? 'on' : ''}">${n}</a>`).join('')}</nav>
+      <nav class="seg">${[['mcq', 'Part A · Multiple choice'], ['written', 'Parts B and C · Written']].map(([k, n]) => `<a href="#/pack/${sid}/${k}" class="${k === mode ? 'on' : ''}">${n}</a>`).join('')}</nav>
       ${mode === 'mcq' ? NOTICE_SHORT : ''}
       <div id="pane"></div>`;
     const pane = $('#pane');
@@ -320,9 +321,17 @@
   function examHub() {
     setTheme('all'); nav('exam');
     app.innerHTML = `
-      <header class="lhead"><p class="eyebrow">Sunday 27 December · 8:00–9:30</p><h1 class="display sm">Exam practice</h1><p class="lede">Cambridge-style questions from all six lessons.</p></header>
-      ${NOTICE_SHORT}
-      ${practiceList()}`;
+      <header class="lhead"><p class="eyebrow">Sunday 27 December · 8:00–9:30</p><h1 class="display sm">Exam practice</h1><p class="lede">The school's revision pack, and new questions in the same style.</p></header>
+      <h2 class="label">What is in the exam</h2>
+      <table class="tbl"><tr><th>Section</th><th>Questions</th><th>Marks</th></tr>
+        <tr><td>A</td><td><b>Multiple choice.</b> Questions 1 to 10. Circle the letter.</td><td>10</td></tr>
+        <tr><td>B</td><td><b>Core skills.</b> Questions 11 to 15: indices, algebraic fractions, two brackets, recurring decimals, polygons.</td><td>18</td></tr>
+        <tr><td>C</td><td><b>Reasoning.</b> Questions 16 to 18: constructing angles, explaining mistakes, reasoning with polygons.</td><td>12</td></tr>
+        <tr><td>D</td><td><b>Bonus.</b> Questions 19 and 20.</td><td>+3</td></tr></table>
+      <p class="meta">From page 3 of the school's revision pack. 40 marks in 1 hour 30 minutes, and a calculator is allowed.</p>
+      <h2 class="label">Practice</h2>
+      ${practiceList()}
+      <div style="height:18px"></div>${NOTICE_SHORT}`;
     window.scrollTo(0, 0);
   }
 

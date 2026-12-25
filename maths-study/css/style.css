@@ -277,3 +277,13 @@ svg .cell { fill: var(--card); stroke: var(--ink); stroke-width: .4; }
   .tabbar a { font-size: .58rem; letter-spacing: .04em; }
 }
 .con-step i, .notes p i, .eq .q > i, .mp i { margin-right: .1em; }
+
+/* tables inside questions */
+.q .tbl { font: .92rem/1.4 var(--sans); margin: 12px 0 0; }
+.tf th, .tf td { padding: 9px 12px 9px 0; }
+.tf td { min-width: 56px; }
+@media (max-width: 480px) {
+  .tf th { font: 500 .66rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
+  .tf th, .tf td { padding: 9px 7px 9px 0; min-width: 0; }
+  .tf td { font-size: .84rem; }
+}

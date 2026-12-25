@@ -14,10 +14,13 @@ window.COMMAND_WORDS = [
 window.EXAM_TIPS = [
   ['Show your working', 'Many questions give a mark for the method. If the answer is wrong but the method is right, you still score.'],
   ['Count the marks', 'A [3] question usually needs three steps. A one-line answer is probably missing something.'],
-  ['Bring your equipment', 'Sharp pencil, ruler, compasses, protractor, rubber.'],
+  ['Bring your equipment', 'Sharp pencil, ruler, protractor, a pair of compasses, and a dark blue or black pen. You may use a calculator.'],
+  ['Explain the mistake', 'When someone’s answer is wrong, say what they did wrong <b>and</b> write the right answer. Doing only one can lose a mark.'],
+  ['Yes or No questions', 'The tick on its own is not enough. Write the numbers that prove it.'],
   ['Leave the arcs in', 'No arcs means no method marks on a construction.'],
   ['Simplify at the end', 'Check that fractions are cancelled and like terms are collected.'],
   ['Check with a number', 'Put $x=2$ into the question and into your answer. They should give the same value.'],
   ['Diagrams “not to scale”', 'Do not measure them. Work the angle out.'],
-  ['Time', 'The exam is 8:00 to 9:30 (90 minutes). If you are stuck, move on and come back.']
+  ['Time', '40 marks in 90 minutes is about 2 minutes for each mark, so there is time to check. If you are stuck, move on and come back.'],
+  ['Bonus questions', 'Section D is worth 3 extra marks. Do it after you have checked Sections A, B and C.']
 ];

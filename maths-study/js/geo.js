@@ -40,8 +40,8 @@
       { t: 'Use a ruler to join the two crossing points. This line cuts <i>AB</i> in half at 90°.', g: ext(U, D, 5, 5, 're') + ang(M, U, B, '', 4, 'none') + `<path d="M${f(M[0] + 3.5)},${f(M[1])}V${f(M[1] - 3.5)}H${f(M[0])}" class="an"/>` }
     ] };
   };
-  CON.ab = (deg = 70, tilt = 0, r1 = 30, r2 = 30) => {
-    const O = [14, 66], a = tilt, X = P(O, 72, a), Y = P(O, 68, a + deg), S = P(O, r1, a), T = P(O, r1, a + deg), Q = meet(S, r2, T, r2, 1);
+  CON.ab = (deg = 70, tilt = 0, r1 = 30, r2 = 30, arm = 68) => {
+    const O = [14, 66], a = tilt, X = P(O, 72, a), Y = P(O, arm, a + deg), S = P(O, r1, a), T = P(O, r1, a + deg), Q = meet(S, r2, T, r2, 1);
     const Q2 = dist(O, Q) > dist(O, meet(S, r2, T, r2, -1)) ? Q : meet(S, r2, T, r2, -1);
     return { name: 'Angle bisector', w: 100, h: 76, O, X, Y, S, T, Q: Q2, steps: [
       { t: 'Start with the angle.', g: line(O, X) + line(O, Y) },
@@ -168,11 +168,22 @@
     pent: [[100, 120, 95, 130, 95], [40, 26, 30], ['100°', '120°', '95°', '130°', it('x')], 100, 72],
     hexa: [[120, 110, 135, 125, 100, 130], [30, 24, 26, 34], ['120°', '110°', '135°', '125°', it('y'), '130°'], 100, 72],
     alg: [[72, 108, 72, 108], [46, 30], ['2' + it('x'), '3' + it('x'), '2' + it('x'), '3' + it('x')], 100, 60],
+    packpent: [[125, 95, 100, 110, 110], [38, 30, 34], ['125°', '95°', '100°', '110°', it('x') + '°'], 100, 72],
+    newpent: [[128, 92, 105, 118, 97], [34, 32, 28], ['128°', '92°', '105°', '118°', it('x') + '°'], 100, 72],
     mockpent: [[105, 118, 90, 132, 95], [44, 24, 34], ['105°', '118°', '', '132°', it('w')], 100, 72],
     mockquad: [[80, 110, 60, 110], [44, 34], ['2' + it('a'), '3' + it('a') + ' − 10°', it('a') + ' + 20°', '110°'], 100, 66, 16.5]
   };
   F.irr = id => { const [a, l, lab, w, h, lr] = IRR[id]; return irregular(a, l, lab, w, h, 0, 6, lr || 11.5); };
-  F.con = id => conSvg(CON[id]());
+  /* names: letters to use instead of A and B, or for an angle the letters at arm, corner, arm */
+  F.con = (id, names = '', deg) => {
+    const c = deg ? CON[id](+deg, 0, 30, 30, 62) : CON[id](); let out = conSvg(c);
+    if (id === 'ab' && names) out = out.replace('</svg>', txt([c.Y[0] + 4, c.Y[1] + 1], names[0]) + txt([c.O[0] - 4, c.O[1]], names[1]) + txt([c.X[0] + 4, c.X[1]], names[2]) + '</svg>');
+    else [...names].forEach((n, i) => { out = out.replace(`>${'AB'[i]}</text>`, `>${n}</text>`); });
+    return out;
+  };
+
+  /* perpendicular bisector gone wrong: arcs of 5 cm and 6 cm (drawn at 7 mm to 1 cm) */
+  F.huda = () => { const A = [29, 40], B = [71, 40], U = meet(A, 35, B, 42, 1), D = meet(A, 35, B, 42, -1); return svg(100, 82, line(A, B) + dot(A) + dot(B) + txt([24, 40], 'A') + txt([76, 40], 'B') + line(A, U, 'ds') + line(B, U, 'ds') + arcAt(A, U) + arcAt(B, U) + arcAt(A, D) + arcAt(B, D) + ext(U, D, 5, 5, 're') + txt([28, 22], '5 cm', 'ts') + txt([66, 22], '6 cm', 'ts'), 'Arcs of radius 5 cm from A and 6 cm from B'); };
 
   /* ---------- algebra and number figures ---------- */
   const mth = s => s.replace(/-/g, '−').replace(/([a-z])/g, '<tspan class="it">$1</tspan>').replace(/\^2/g, '²').replace(/\^3/g, '³');
