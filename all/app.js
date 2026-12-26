@@ -72,8 +72,11 @@
   q.addEventListener("input", function () { filter(); if (q.value) scrollTo(0, 0); });
   $("find").addEventListener("submit", function (e) {
     e.preventDefault();
-    var a = q.value.trim() && list.querySelector("section:not([hidden]) li:not([hidden]) > a[href]");
-    if (a) location.href = a.href;
+    var w = norm(q.value), on = live.filter(function (p) { return !p.li.hidden; });
+    // best name first: starts with the words, then contains them, then the order on the page
+    function score(p) { var i = norm(p.n).indexOf(w); return i === 0 ? 0 : i > 0 ? 1 : 2; }
+    on.sort(function (x, y) { return score(x) - score(y) || P.indexOf(x) - P.indexOf(y); });
+    if (w && on[0]) location.href = on[0].u;
   });
   addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
