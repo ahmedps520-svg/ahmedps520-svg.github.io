@@ -97,20 +97,22 @@
       .then(function (ok) { clearTimeout(t); p.li.classList.toggle("dead", !ok); return ok; });
   }
   $("test").addEventListener("click", function () {
-    var btn = this, out = $("result"), todo = live.slice(), done = 0, bad = [];
+    var btn = this, out = $("result"), all = live.filter(function (p) { return !p.own; }), todo = all.slice(), done = 0, bad = [];
+    var skipped = live.filter(function (p) { return p.own; }).map(function (p) { return p.n; });
     btn.disabled = true;
     function next() {
       var p = todo.shift();
       if (!p) return Promise.resolve();
       return probe(p).then(function (ok) {
         done++; if (!ok) bad.push(p.n);
-        out.textContent = "Testing " + done + " of " + live.length + "\u2026";
+        out.textContent = "Testing " + done + " of " + all.length + "\u2026";
         return next();
       });
     }
     Promise.all([1, 2, 3, 4, 5, 6].map(next)).then(function () {
       btn.disabled = false;
-      out.textContent = bad.length ? (live.length - bad.length) + " of " + live.length + " links answered. Not answering: " + bad.join(", ") + "." : "All " + live.length + " links answered just now.";
+      out.textContent = bad.length ? (all.length - bad.length) + " of " + all.length + " links answered. Not answering: " + bad.join(", ") + "." : "All " + all.length + " links answered just now.";
+      if (skipped.length) out.textContent += " Not tested, needs a sign-in: " + skipped.join(", ") + ".";
     });
   });
 })();

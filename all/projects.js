@@ -1,6 +1,7 @@
 /* The one file to edit.
    Add a project: copy a line in "projects", change it, save.
      n name   d one short line   u live link   g group letter
+     own true if it opens only when signed in, so the link test skips it (optional)
      k extra search words (optional)   added date built (optional, shows "New" for 30 days)
    No live link? Leave out u, set g:"G", and give s one of the keys in "shelves".
      c public code link (optional)
@@ -70,7 +71,7 @@ window.DIRECTORY = {
     { g:"C", n:"UNDERTOW", d:"Free-roam driving and pursuit in Port Sol", u:"https://projects.mamar.site/undertow/", k:"open world driving", added:"2026-12-25" },
     { g:"C", n:"DopaCart: Black Market", d:"Shop and business simulation", u:"https://dopacart-black-market.onrender.com/", k:"dopacart game" },
     { g:"C", n:"APEX XI, second server", d:"The same game on Render", u:"https://fc27.onrender.com/", k:"fc27 football" },
-    { g:"C", n:"WORLDSTATE", d:"World war and politics simulator. Opens only in your own Claude account", u:"https://claude.ai/artifact/QfBBLauwuZdbu72ANwNu8K", k:"war geopolitics" },
+    { g:"C", n:"WORLDSTATE", d:"War and politics simulator, opens in my Claude account", own:true, u:"https://claude.ai/artifact/QfBBLauwuZdbu72ANwNu8K", k:"war geopolitics" },
     { g:"C", n:"Zappy FC", d:"Sign-up page for the FC 27 Pro Clubs team", u:"https://zappyfc.online/", k:"fc27 clubs team" },
     { g:"C", n:"Imposter", d:"Party game on one phone", u:"https://projects.mamar.site/Imposter-game/", k:"party family" },
     { g:"C", n:"Squad Auction", d:"Bid for football players", u:"https://projects.mamar.site/Best-team/", k:"football best team" },
