@@ -15,7 +15,7 @@
 
   var dial = 0;
   function item(p) {
-    var badge = isNew(p) ? '<em class="new">New</em>' : "";
+    var badge = isNew(p) ? ' <em class="new">New</em>' : "";
     if (p.g === "A") {
       dial++;
       return '<a href="' + esc(p.u) + '"><b>' + esc(p.n) + "</b>" + (dial < 10 ? '<i class="plate" aria-hidden="true">' + dial + "</i>" : "") + '<span class="d">' + esc(p.d) + "</span></a>";

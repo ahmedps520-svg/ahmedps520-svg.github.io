@@ -43,7 +43,7 @@ ul{list-style:none;margin:12px 0 0;padding:0}
 .plates a{position:relative;display:flex;flex-direction:column;min-height:112px;height:100%;padding:12px;border-radius:5px;background:var(--sign);color:var(--sign-ink);text-decoration:none}
 .plates b{font-size:19px;font-weight:800;line-height:1.1;letter-spacing:-.01em;padding-right:26px}
 .plates span{margin-top:auto;padding-top:10px;font-size:14px;line-height:1.25;font-weight:500}
-.plates i{position:absolute;top:9px;right:9px}
+.plates i{position:absolute;top:9px;right:9px;background:var(--sign-ink);color:var(--sign);font-style:normal;font-size:15px}
 
 /* everything else: panels of rows */
 .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px;padding:2px 14px;border-radius:5px;background:var(--panel)}
@@ -67,6 +67,7 @@ footer button:disabled{opacity:.5;cursor:default}
 
 @media (hover:hover){
   .plates a:hover{background:var(--sign-ink);color:var(--sign);box-shadow:inset 0 0 0 2px var(--sign)}
+  .plates a:hover i{background:var(--sign);color:var(--sign-ink)}
   a.row:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
   a.row:hover svg{color:var(--ink);transform:translate(2px,-2px)}
   footer button:hover:enabled{background:var(--ink);color:var(--ground)}
@@ -86,6 +87,5 @@ footer button:disabled{opacity:.5;cursor:default}
   .plates i{top:13px;right:13px}
   section{padding-top:36px}
 }
-@media (min-width:760px) and (hover:hover){.plates i{opacity:1}}
 @media (hover:none){.plates i{display:none}.plates b{padding-right:0}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.row svg{transition:transform .12s}}
