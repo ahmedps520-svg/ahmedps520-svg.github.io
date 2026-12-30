@@ -17,8 +17,8 @@
     <link rel="icon" href="./icon192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Step Sync • Rhythm game</title>
-    <script type="module" crossorigin src="./assets/index-CI6SkC-d.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DlbJh7hY.css">
+    <script type="module" crossorigin src="./assets/index-DJq3OwD1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Be_xi9Ry.css">
   </head>
   <body>
     <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +148,10 @@
           <div class="choice" data-choice="level">
             <button value="easy">Easy</button
             ><button value="normal">Normal</button
-            ><button value="hard">Hard</button>
+            ><button value="hard">Hard</button
+            ><button value="expert">Expert</button>
           </div>
+          <div id="chartInfo" aria-live="polite"></div>
           <button class="primary" id="begin">Enable camera</button>
           <small id="privacy"></small>
         </section>
@@ -177,6 +179,7 @@
             Watch the blocks slide toward your shoes. Match
             <b class="pink">L to your left</b> and
             <b class="blue">R to your right</b> as each block reaches its pad.
+            Extra taps break your combo and cost 40 points on Normal and above.
           </p>
           <h3>Camera mode</h3>
           <p>
@@ -198,6 +201,12 @@
           <button class="primary" id="cameraPlay" hidden disabled>
             Start game
           </button>
+          <div id="recovery" hidden>
+            <small id="errorCode"></small>
+            <button class="primary" id="retry">Try again</button>
+            <button class="link" id="copyLink">Copy game link</button>
+            <input id="address" readonly hidden aria-label="Game link" />
+          </div>
           <button class="link" id="fallback">Use touch instead</button>
         </section>
         <section id="paused">
