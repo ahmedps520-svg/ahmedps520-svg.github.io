@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope).pathname;
 const prefix = "stepsync:" + scope + ":";
-const cacheName = prefix + "9df14d66bbad";
-const files = ["credits.txt","drive.mp3","hit.wav","icon180.png","icon192.png","icon512.png","index.html","left.png","logo.png","manifest.webmanifest","mid.png","narrow.png","play.html","right.png","sunset.png","assets/barlow-latin-600-normal-DFH1XzM5.woff2","assets/barlow-latin-800-normal-CduRrv8N.woff2","assets/barlow-latin-900-normal-B3bwmfwf.woff2","assets/index-Be_xi9Ry.css","assets/index-DJq3OwD1.js","assets/press-start-2p-latin-400-normal-Bysbw2JZ.woff2"].map((name) => scope + name);
+const cacheName = prefix + "a3aa3413323b";
+const files = ["credits.txt","drive.mp3","hit.wav","icon180.png","icon192.png","icon512.png","index.html","left.png","logo.png","manifest.webmanifest","mid.png","narrow.png","play.html","right.png","sunset.png","assets/barlow-latin-600-normal-DFH1XzM5.woff2","assets/barlow-latin-800-normal-CduRrv8N.woff2","assets/barlow-latin-900-normal-B3bwmfwf.woff2","assets/index-BhK-XbSG.css","assets/index-CSB594uH.js","assets/press-start-2p-latin-400-normal-Bysbw2JZ.woff2"].map((name) => scope + name);
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
